@@ -30,8 +30,8 @@ class AsistenteScreen extends StatefulWidget {
 class _AsistenteScreenState extends State<AsistenteScreen> {
   static const _sugerenciasIniciales = [
     '¿Qué tienen de tacos?',
-    '¿Dónde está mi pedido?',
-    '¿Por qué mi pedido salió en kit dual?',
+    '¿Ya viene mi comida?',
+    '¿Por qué mi ramen va en hermético?',
     '¿Hasta dónde reparten?',
   ];
 
@@ -168,7 +168,7 @@ class _AsistenteScreenState extends State<AsistenteScreen> {
                 onSubmitted: (_) => _enviar(),
                 buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
                 decoration: InputDecoration(
-                  hintText: 'Escribe tu pregunta…',
+                  hintText: 'Pregunta lo que quieras…',
                   suffixIcon: IconButton(
                     tooltip: 'Enviar',
                     onPressed: activo ? () => _enviar() : null,
@@ -199,29 +199,21 @@ class _Bienvenida extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
       children: [
-        Center(
-          child: Container(
-            width: 56,
-            height: 56,
-            decoration: const BoxDecoration(color: Paleta.acentoOscuro, shape: BoxShape.circle),
-            child: const Icon(Icons.support_agent_rounded, color: Colors.white),
-          ),
-        ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 12),
         const Text(
-          '¿En qué te ayudamos?',
+          '¿Qué quieres saber de tu comida?',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Paleta.oscuro),
         ),
         const SizedBox(height: 8),
         const Text(
-          'Pregúntame por tu folio, por qué tu pedido salió en bolsa kraft, caja térmica, '
-          'hermético sellado o kit dual, el menú, la zona de reparto o la hora de entrega.',
+          'Sigo tu pedido con el folio, te explico cómo viaja (bolsa kraft, caja térmica, '
+          'hermético o kit dual), te sugiero platillos y resuelvo dudas de horarios y reparto.',
           textAlign: TextAlign.center,
           style: TextStyle(color: Paleta.gris, height: 1.4),
         ),
         const SizedBox(height: 24),
-        const Text('Prueba con', textAlign: TextAlign.center, style: TextStyle(color: Paleta.gris, fontSize: 12)),
+        const Text('Puedes empezar con', textAlign: TextAlign.center, style: TextStyle(color: Paleta.gris, fontSize: 12)),
         const SizedBox(height: 10),
         for (final s in sugerencias)
           Padding(
@@ -244,13 +236,6 @@ class _Bienvenida extends StatelessWidget {
               ),
             ),
           ),
-        const SizedBox(height: 14),
-        const Text(
-          'El empaque lo decide el recomendador; el asistente lo explica y te lleva a '
-          'la pantalla donde se calcula.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Paleta.gris, fontSize: 12),
-        ),
       ],
     );
   }

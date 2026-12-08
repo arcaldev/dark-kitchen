@@ -364,7 +364,7 @@ void main() {
             if (folio != null) {'documento': 'pedido', 'titulo': 'Registro del folio $folio'},
           ],
           'acciones': [
-            if (folio != null) {'tipo': 'ver_folio', 'etiqueta': 'Ver seguimiento', 'folio': folio},
+            if (folio != null) {'tipo': 'ver_folio', 'etiqueta': 'Ver mi pedido', 'folio': folio},
           ],
           'sugerencias': [],
         };
@@ -377,7 +377,7 @@ void main() {
       expect(r.pedido!.llegaEntre, '19:44 - 19:59');
       expect(r.pedido!.corregidoPorReglas, isTrue);
       expect(r.fuentes.single.titulo, 'Registro del folio BEC4EEDB');
-      expect(r.acciones.single.etiqueta, 'Ver seguimiento');
+      expect(r.acciones.single.etiqueta, 'Ver mi pedido');
     });
 
     test('RespuestaAsistente.fromJson con platillos y pedir_platillo', () {

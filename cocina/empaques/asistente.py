@@ -70,7 +70,7 @@ NOMBRE_TIPO = {
 NOMBRE_CARACTERISTICA = {"frio": "fríos", "caliente": "calientes", "crujiente": "crujientes"}
 SUGERENCIAS_INICIO = [
     "¿Qué tienen de tacos?",
-    "¿Dónde está mi pedido?",
+    "¿Ya viene mi comida?",
     "¿Qué es el kit dual?",
     "¿Hasta dónde reparten?",
 ]
@@ -300,10 +300,10 @@ class Asistente:
         return RespuestaAsistente(
             intencion="saludo",
             respuesta=(
-                "Hola, soy el asistente de CassyFood. Puedo rastrear tu folio, "
-                "explicarte por qué tu pedido salió en bolsa kraft, caja térmica, "
-                "hermético sellado o kit dual, mostrarte platillos del menú y resolver "
-                "dudas de entrega, zona de reparto y empaques."
+                "¡Hola! Aquí CassyFood. Dime tu folio y te cuento en qué va tu comida, "
+                "te explico por qué viajó en bolsa kraft, caja térmica, hermético "
+                "sellado o kit dual, te recomiendo algo del menú o te resuelvo dudas "
+                "de horarios y zona de reparto."
             ),
             sugerencias=SUGERENCIAS_INICIO,
         )
@@ -311,8 +311,8 @@ class Asistente:
     def _agradecimiento(self, texto, folio, repositorio):
         return RespuestaAsistente(
             intencion="agradecimiento",
-            respuesta="Con gusto. Si necesitas algo más sobre tu comida o tu pedido, aquí estoy.",
-            sugerencias=["Ver el menú", "Rastrear otro folio"],
+            respuesta="¡A ti! Que la disfrutes. Si se te antoja algo más, aquí sigo.",
+            sugerencias=["¿Qué me recomiendas hoy?", "Buscar otro folio"],
         )
 
     def _rastreo_folio(self, texto, folio, repositorio):
@@ -320,8 +320,8 @@ class Asistente:
             return RespuestaAsistente(
                 intencion="rastreo_folio",
                 respuesta=(
-                    "Escríbeme tu folio y te digo cómo va. Son 8 caracteres con "
-                    "números y letras de la A a la F, por ejemplo A1A244D1."
+                    "Pásame tu folio y lo busco. Lo encuentras en la confirmación de "
+                    "tu compra: 8 caracteres entre números y letras (A a F), como A1A244D1."
                 ),
                 acciones=[{"tipo": "abrir_pedidos", "etiqueta": "Abrir Pedidos"}],
             )
@@ -331,40 +331,40 @@ class Asistente:
                 intencion="rastreo_folio",
                 folio=folio,
                 respuesta=(
-                    f"No encontré el folio {folio} en el sistema. Revisa que esté "
-                    "bien escrito; aparece en la confirmación y en la pestaña Pedidos."
+                    f"No encontré ningún pedido con el folio {folio}. Compáralo con el "
+                    "de tu confirmación o búscalo en la pestaña Pedidos."
                 ),
             )
         r = _resumen_pedido(pedido)
-        partes = [f"El pedido {folio}"]
+        partes = [f"Tu folio {folio}"]
         if r["platillo"]:
             partes.append(f" ({r['cantidad']} × {r['platillo']})")
         fecha = _fecha(pedido.get("creado"))
-        partes.append(f" está registrado{f' desde el {fecha}' if fecha else ''}.")
+        partes.append(f" entró a la cocina{f' el {fecha}' if fecha else ''}.")
         if r["estado"] == "pendiente":
             partes.append(
-                " Está pendiente: la cocina lo está preparando y el recomendador le "
-                "asignará empaque y ventana de entrega al enviarlo."
+                " Sigue pendiente: aún está en preparación. En cuanto salga sabrás "
+                "en qué empaque va y a qué hora llega."
             )
         else:
-            partes.append(f" Ya salió en {nombre_empaque(r['empaque'])}")
+            partes.append(f" Ya va en camino en {nombre_empaque(r['empaque'])}")
             if r["minutos"] is not None:
-                partes.append(f", con un traslado estimado de {r['minutos']} min")
+                partes.append(f"; el trayecto toma unos {r['minutos']} min")
             if r["distancia_km"] is not None:
-                partes.append(f" para {float(r['distancia_km']):.1f} km")
+                partes.append(f" ({float(r['distancia_km']):.1f} km)")
             partes.append(".")
             if r["llega_entre"]:
-                partes.append(f" Llega entre {r['llega_entre'].replace(' - ', ' y ')}.")
+                partes.append(f" Espéralo entre las {r['llega_entre'].replace(' - ', ' y las ')}.")
         if r["destino"]:
-            partes.append(f" Destino: {r['destino']}.")
+            partes.append(f" Se entrega en {r['destino']}.")
         return RespuestaAsistente(
             intencion="rastreo_folio",
             folio=folio,
             pedido=r,
             respuesta="".join(partes),
             fuentes=[{"documento": "pedido", "titulo": f"Registro del folio {folio}"}],
-            acciones=[{"tipo": "ver_folio", "etiqueta": "Ver seguimiento", "folio": folio}],
-            sugerencias=["¿Por qué salió en ese empaque?"] if r["estado"] == "enviado" else [],
+            acciones=[{"tipo": "ver_folio", "etiqueta": "Ver mi pedido", "folio": folio}],
+            sugerencias=["¿Por qué va en ese empaque?"] if r["estado"] == "enviado" else [],
         )
 
     def _pregunta_empaque(self, texto, folio, repositorio):
@@ -374,12 +374,12 @@ class Asistente:
                 texto, documentos=("tipos_de_empaque", "reglas_de_empaque", "como_funciona_recomendador")
             )
             explicacion = fragmento.texto if fragmento else (
-                "El empaque puede ser bolsa kraft, caja térmica, hermético sellado o kit dual "
-                "y lo decide el recomendador."
+                "Usamos cuatro empaques: bolsa kraft, caja térmica, hermético sellado y "
+                "kit dual. Cuál toca depende del platillo y de la distancia."
             )
             pedido_txt = (
-                f" No encontré el folio {folio}." if folio else
-                " Si me das tu folio, te explico qué pasó con tu pedido en particular."
+                f" Eso sí, el folio {folio} no aparece en el sistema." if folio else
+                " Con tu folio te digo exactamente por qué el tuyo va como va."
             )
             return RespuestaAsistente(
                 intencion="pregunta_empaque",
@@ -395,12 +395,12 @@ class Asistente:
                 folio=folio,
                 pedido=_resumen_pedido(pedido),
                 respuesta=(
-                    f"Tu pedido {folio} todavía está pendiente: el recomendador le asigna "
-                    "empaque cuando la cocina lo prepara, con los datos de tu platillo y la "
-                    "distancia a tu domicilio. Pregúntame cuando salga."
+                    f"El folio {folio} sigue pendiente, así que todavía no tiene empaque. "
+                    "Se le asigna al salir de cocina según tu platillo y qué tan lejos "
+                    "vives; vuelve a preguntarme en un rato."
                 ),
                 fuentes=[{"documento": "pedido", "titulo": f"Registro del folio {folio}"}],
-                acciones=[{"tipo": "ver_folio", "etiqueta": "Ver seguimiento", "folio": folio}],
+                acciones=[{"tipo": "ver_folio", "etiqueta": "Ver mi pedido", "folio": folio}],
             )
 
         empaque = nombre_empaque(recomendacion["empaque"])
@@ -409,26 +409,26 @@ class Asistente:
         if recomendacion.get("corregido_por_reglas"):
             razon = (recomendacion.get("descartados") or [{}])[0].get("razon", "una regla del negocio")
             explicacion = (
-                f"Tu pedido {folio} quedó en {recomendado}. El modelo sugería {preferido}, "
-                f"pero una regla de empaque lo impidió: {razon}. Por eso el "
-                f"recomendador lo corrigió a {recomendado}."
+                f"Tu folio {folio} va en {recomendado}. El modelo apostaba por {preferido}, "
+                f"pero una regla de la cocina no lo permite ({razon}), así que se "
+                f"cambió a {recomendado}."
             )
         else:
             explicacion = (
-                f"Tu pedido {folio} quedó en {recomendado}: el modelo lo eligió con "
-                f"{recomendacion.get('confianza') or 0:.0%} de confianza y ninguna regla de "
-                "empaque lo cambió."
+                f"Tu folio {folio} va en {recomendado}. El modelo lo escogió con "
+                f"{recomendacion.get('confianza') or 0:.0%} de seguridad y pasó todas "
+                "las reglas de la cocina sin cambios."
             )
         if empaque != recomendado:
             explicacion += (
-                f" Al enviarlo, la cocina eligió {empaque}, que las reglas también permiten."
+                f" Al final la cocina lo mandó en {empaque}, que también cumple las reglas."
             )
         plan = recomendacion.get("plan") or {}
         if plan.get("indicacion"):
             costo = plan.get("costo_empaque_mxn", 0)
             explicacion += (
-                f" Viaja con esta indicación: {plan['indicacion']}"
-                f"{f', con un costo de empaque de {_pesos(costo)}' if costo else ''}."
+                f" Instrucción para el repartidor: {plan['indicacion']}"
+                f"{f' (el empaque cuesta {_pesos(costo)})' if costo else ''}."
             )
         return RespuestaAsistente(
             intencion="pregunta_empaque",
@@ -436,7 +436,7 @@ class Asistente:
             pedido=_resumen_pedido(pedido),
             respuesta=explicacion,
             fuentes=[{"documento": "pedido", "titulo": f"Decisión guardada del folio {folio}"}],
-            acciones=[{"tipo": "ver_folio", "etiqueta": "Ver seguimiento", "folio": folio}],
+            acciones=[{"tipo": "ver_folio", "etiqueta": "Ver mi pedido", "folio": folio}],
         )
 
     def _recomendar_empaque(self, texto, folio, repositorio):
@@ -447,15 +447,15 @@ class Asistente:
                 tipos=filtros["tipos"], caracteristicas=filtros["caracteristicas"], limite=3
             )
         respuesta = (
-            "El empaque no lo decido yo: lo calcula el recomendador de la cocina "
-            "(modelo + reglas) con los datos de tu platillo y la distancia a tu "
-            "domicilio, cuando la cocina prepara tu pedido. Haz tu pedido y, cuando "
-            "salga, pregúntame con tu folio en qué empaque va y por qué."
+            "Eso lo resuelve el recomendador de la cocina: un modelo propone el "
+            "empaque y las reglas lo revisan, tomando en cuenta tu platillo y la "
+            "distancia. Pide lo que se te antoje y, cuando salga, pregúntame con tu "
+            "folio cómo viaja."
         )
         fuentes = []
         regla = self._mejor_fragmento(texto, documentos=("reglas_de_empaque",), minimo=0.45)
         if regla:
-            respuesta += f" Como referencia, una de nuestras reglas dice: «{regla.texto}»"
+            respuesta += f" Una regla que aplica aquí: «{regla.texto}»"
             fuentes.append(_fuente(regla))
         acciones = [
             {"tipo": "pedir_platillo", "etiqueta": f"Pedir {p['nombre']}", "platillo_id": p["id"]}
@@ -482,12 +482,12 @@ class Asistente:
         descripcion = _describir_filtros(filtros)
         if platillos:
             lista = ", ".join(f"{p['nombre']} ({_pesos(p['precio_mxn'])})" for p in platillos)
-            respuesta = f"Encontré {len(platillos)} {'platillo' if len(platillos) == 1 else 'platillos'}{descripcion}: {lista}."
+            respuesta = f"Del menú{descripcion} tengo {'esta opción' if len(platillos) == 1 else 'estas opciones'}: {lista}."
         else:
             platillos = repositorio.platillos_destacados(limite=4)
             respuesta = (
-                f"No tengo platillos{descripcion} en el menú. Te muestro algunos "
-                "de nuestro catálogo:"
+                f"Ahorita no hay nada{descripcion} en el menú, pero estos son de "
+                "los que más salen:"
             )
         return RespuestaAsistente(
             intencion="buscar_producto",
@@ -503,9 +503,9 @@ class Asistente:
             return RespuestaAsistente(
                 intencion="informacion",
                 respuesta=(
-                    "No tengo ese dato en la información de CassyFood, y prefiero "
-                    "no inventarlo. Puedo ayudarte con empaques, zona de reparto, "
-                    "ventana de entrega, cómo pedir o con el rastreo de tu folio."
+                    "Eso no viene en lo que sé de CassyFood y no quiero darte un dato "
+                    "falso. Sí te puedo ayudar con empaques, horarios de entrega, zona "
+                    "de reparto, cómo pedir o el estado de tu folio."
                 ),
                 sugerencias=SUGERENCIAS_INICIO[1:],
             )
@@ -523,8 +523,8 @@ class Asistente:
         return RespuestaAsistente(
             intencion="fuera_dominio",
             respuesta=(
-                "Eso se sale de lo que sé. Soy el asistente de CassyFood: te ayudo "
-                "con tus pedidos, el menú y las dudas de entrega y empaques."
+                "Ahí no te puedo ayudar; lo mío es la comida de CassyFood: tus "
+                "pedidos, el menú, las entregas y los empaques."
             ),
             sugerencias=SUGERENCIAS_INICIO,
         )
@@ -533,8 +533,8 @@ class Asistente:
         return RespuestaAsistente(
             intencion="no_entendido",
             respuesta=(
-                "No estoy seguro de haberte entendido. ¿Quieres rastrear un folio, "
-                "ver el menú o preguntar por empaques, entregas o la zona de reparto?"
+                "Creo que no te entendí bien. ¿Buscas tu pedido, algo del menú, o "
+                "tienes una duda de empaques, horarios o zona de reparto?"
             ),
             sugerencias=SUGERENCIAS_INICIO,
         )

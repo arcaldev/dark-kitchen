@@ -620,7 +620,7 @@ class AsistenteApiTests(TestCase):
         self.assertIn("regla", datos["respuesta"])
         self.assertEqual(datos["pedido"]["empaque"], "kit_dual")
         self.assertTrue(datos["pedido"]["corregido_por_reglas"])
-        self.assertEqual(datos["acciones"], [{"tipo": "ver_folio", "etiqueta": "Ver seguimiento", "folio": folio}])
+        self.assertEqual(datos["acciones"], [{"tipo": "ver_folio", "etiqueta": "Ver mi pedido", "folio": folio}])
         self.assertEqual(rastreo["intencion"], "rastreo_folio")
         self.assertIn(enviado["plan"]["ventana"]["inicio"], rastreo["respuesta"])
 
