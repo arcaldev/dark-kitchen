@@ -1,0 +1,133 @@
+{
+  "empaque": "kit_dual",
+  "motivo": "árbol de decisión, confianza 3%; se descartó hermetico_sellado porque es crujiente y va a más de 5 km: el vapor encerrado lo humedece",
+  "modelo": "arbol",
+  "modelo_nombre": "Árbol de decisión",
+  "preferido_por_modelo": "hermetico_sellado",
+  "confianza": 0.033,
+  "corregido_por_reglas": true,
+  "ranking": [
+    {
+      "empaque": "hermetico_sellado",
+      "confianza": 0.883
+    },
+    {
+      "empaque": "caja_termica",
+      "confianza": 0.05
+    },
+    {
+      "empaque": "bolsa_kraft",
+      "confianza": 0.033
+    },
+    {
+      "empaque": "kit_dual",
+      "confianza": 0.033
+    }
+  ],
+  "descartados": [
+    {
+      "empaque": "hermetico_sellado",
+      "confianza": 0.883,
+      "razon": "es crujiente y va a más de 5 km: el vapor encerrado lo humedece"
+    },
+    {
+      "empaque": "caja_termica",
+      "confianza": 0.05,
+      "razon": "lleva 60 % de líquido y el empaque admite 20 %"
+    },
+    {
+      "empaque": "bolsa_kraft",
+      "confianza": 0.033,
+      "razon": "el cliente está a 6 km y el empaque conserva la temperatura hasta 3 km"
+    }
+  ],
+  "proceso": [
+    {
+      "paso": 1,
+      "titulo": "Pedido recibido",
+      "detalle": "La vista valida los 11 campos del pedido y se los pasa al adaptador."
+    },
+    {
+      "paso": 2,
+      "titulo": "El modelo (Árbol de decisión) calcula probabilidades",
+      "detalle": "predict_proba responde un porcentaje por cada empaque. Todavía no se elige nada definitivo."
+    },
+    {
+      "paso": 3,
+      "titulo": "Ranking del modelo",
+      "detalle": "Prefiere hermetico_sellado (88%). Los demás quedan como alternativas.",
+      "ranking": [
+        {
+          "empaque": "hermetico_sellado",
+          "confianza": 0.883
+        },
+        {
+          "empaque": "caja_termica",
+          "confianza": 0.05
+        },
+        {
+          "empaque": "bolsa_kraft",
+          "confianza": 0.033
+        },
+        {
+          "empaque": "kit_dual",
+          "confianza": 0.033
+        }
+      ]
+    },
+    {
+      "paso": 4,
+      "titulo": "Las reglas filtran lo imposible",
+      "detalle": "Se recorre el ranking de más a menos probable y se descarta cualquier empaque que rompa límites de distancia, peso, líquido, mezcla frío/caliente o crujiente.",
+      "descartados": [
+        {
+          "empaque": "hermetico_sellado",
+          "confianza": 0.883,
+          "razon": "es crujiente y va a más de 5 km: el vapor encerrado lo humedece"
+        },
+        {
+          "empaque": "caja_termica",
+          "confianza": 0.05,
+          "razon": "lleva 60 % de líquido y el empaque admite 20 %"
+        },
+        {
+          "empaque": "bolsa_kraft",
+          "confianza": 0.033,
+          "razon": "el cliente está a 6 km y el empaque conserva la temperatura hasta 3 km"
+        }
+      ]
+    },
+    {
+      "paso": 5,
+      "titulo": "Empaque sugerido",
+      "detalle": "árbol de decisión, confianza 3%; se descartó hermetico_sellado porque es crujiente y va a más de 5 km: el vapor encerrado lo humedece",
+      "empaque": "kit_dual",
+      "corregido_por_reglas": true
+    },
+    {
+      "paso": 6,
+      "titulo": "La estrategia del empaque arma el plan",
+      "detalle": "crear_empaque(\"kit_dual\").planear(pedido) calcula minutos de traslado (a partir de los km), costo, indicación y la ventana de entrega. La vista solo ensambla la respuesta JSON."
+    }
+  ],
+  "plan": {
+    "empaque": "kit_dual",
+    "nombre": "Kit dual",
+    "distancia_km": 6.0,
+    "minutos_traslado": 18,
+    "costo_empaque_mxn": 25.0,
+    "indicacion": "usar un compartimento para lo líquido (tapa sellada) y otro para lo crujiente o seco, con la ventila abierta",
+    "tiempo_max_calidad_min": 55,
+    "ventana": {
+      "hora_listo": "15:15",
+      "inicio": "15:33",
+      "fin": "15:48",
+      "margen_min": 15,
+      "texto": "15:33 - 15:48"
+    },
+    "advertencia": null
+  },
+  "folio": "0775DF91",
+  "estado": "simulacion",
+  "enviado_en": null
+}

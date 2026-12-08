@@ -1,0 +1,113 @@
+{
+  "empaque": "kit_dual",
+  "motivo": "árbol de decisión, confianza 17%; se descartó caja_termica porque mezcla frío y caliente: solo el kit dual los separa",
+  "modelo": "arbol",
+  "modelo_nombre": "Árbol de decisión",
+  "preferido_por_modelo": "caja_termica",
+  "confianza": 0.167,
+  "corregido_por_reglas": true,
+  "ranking": [
+    {
+      "empaque": "caja_termica",
+      "confianza": 0.833
+    },
+    {
+      "empaque": "kit_dual",
+      "confianza": 0.167
+    },
+    {
+      "empaque": "bolsa_kraft",
+      "confianza": 0.0
+    },
+    {
+      "empaque": "hermetico_sellado",
+      "confianza": 0.0
+    }
+  ],
+  "descartados": [
+    {
+      "empaque": "caja_termica",
+      "confianza": 0.833,
+      "razon": "mezcla frío y caliente: solo el kit dual los separa"
+    }
+  ],
+  "proceso": [
+    {
+      "paso": 1,
+      "titulo": "Pedido recibido",
+      "detalle": "La vista valida los 11 campos del pedido y se los pasa al adaptador."
+    },
+    {
+      "paso": 2,
+      "titulo": "El modelo (Árbol de decisión) calcula probabilidades",
+      "detalle": "predict_proba responde un porcentaje por cada empaque. Todavía no se elige nada definitivo."
+    },
+    {
+      "paso": 3,
+      "titulo": "Ranking del modelo",
+      "detalle": "Prefiere caja_termica (83%). Los demás quedan como alternativas.",
+      "ranking": [
+        {
+          "empaque": "caja_termica",
+          "confianza": 0.833
+        },
+        {
+          "empaque": "kit_dual",
+          "confianza": 0.167
+        },
+        {
+          "empaque": "bolsa_kraft",
+          "confianza": 0.0
+        },
+        {
+          "empaque": "hermetico_sellado",
+          "confianza": 0.0
+        }
+      ]
+    },
+    {
+      "paso": 4,
+      "titulo": "Las reglas filtran lo imposible",
+      "detalle": "Se recorre el ranking de más a menos probable y se descarta cualquier empaque que rompa límites de distancia, peso, líquido, mezcla frío/caliente o crujiente.",
+      "descartados": [
+        {
+          "empaque": "caja_termica",
+          "confianza": 0.833,
+          "razon": "mezcla frío y caliente: solo el kit dual los separa"
+        }
+      ]
+    },
+    {
+      "paso": 5,
+      "titulo": "Empaque sugerido",
+      "detalle": "árbol de decisión, confianza 17%; se descartó caja_termica porque mezcla frío y caliente: solo el kit dual los separa",
+      "empaque": "kit_dual",
+      "corregido_por_reglas": true
+    },
+    {
+      "paso": 6,
+      "titulo": "La estrategia del empaque arma el plan",
+      "detalle": "crear_empaque(\"kit_dual\").planear(pedido) calcula minutos de traslado (a partir de los km), costo, indicación y la ventana de entrega. La vista solo ensambla la respuesta JSON."
+    }
+  ],
+  "plan": {
+    "empaque": "kit_dual",
+    "nombre": "Kit dual",
+    "distancia_km": 0.5,
+    "minutos_traslado": 2,
+    "costo_empaque_mxn": 25.0,
+    "indicacion": "acomodar lo caliente y lo frío en compartimentos separados con gel refrigerante",
+    "tiempo_max_calidad_min": 55,
+    "ventana": {
+      "hora_listo": "15:10",
+      "inicio": "15:12",
+      "fin": "15:26",
+      "margen_min": 15,
+      "texto": "15:12 - 15:26"
+    },
+    "advertencia": null
+  },
+  "folio": "7B794220",
+  "estado": "simulacion",
+  "enviado_en": null
+}

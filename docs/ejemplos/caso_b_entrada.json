@@ -1,0 +1,13 @@
+{
+  "distancia_km": 6,
+  "num_platillos": 3,
+  "peso_kg": 2.2,
+  "temp_servicio_c": 72,
+  "porcentaje_liquido": 60,
+  "contiene_frio": 0,
+  "contiene_caliente": 1,
+  "es_crujiente": 1,
+  "hora_pedido": 15,
+  "tiempo_preparacion_min": 15,
+  "tipo_platillo": "ramen"
+}

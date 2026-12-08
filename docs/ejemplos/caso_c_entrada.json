@@ -1,0 +1,13 @@
+{
+  "distancia_km": 0.5,
+  "num_platillos": 5,
+  "peso_kg": 2.4,
+  "temp_servicio_c": 60,
+  "porcentaje_liquido": 6.5,
+  "contiene_frio": 1,
+  "contiene_caliente": 1,
+  "es_crujiente": 1,
+  "hora_pedido": 15,
+  "tiempo_preparacion_min": 10,
+  "tipo_platillo": "hamburguesas"
+}

@@ -1,0 +1,13 @@
+{
+  "distancia_km": 8.5,
+  "num_platillos": 2,
+  "peso_kg": 1.6,
+  "temp_servicio_c": 75,
+  "porcentaje_liquido": 0,
+  "contiene_frio": 0,
+  "contiene_caliente": 1,
+  "es_crujiente": 1,
+  "hora_pedido": 20,
+  "tiempo_preparacion_min": 18,
+  "tipo_platillo": "pizza"
+}

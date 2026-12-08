@@ -1,0 +1,4 @@
+{
+  "error": "el pedido BEC4EEDB ya está en estado «enviado»; solo se envían pedidos pendientes",
+  "estado": "enviado"
+}

@@ -1,0 +1,18 @@
+Exactitud del clasificador (25 % de prueba): 0.748
+
+                    precision    recall  f1-score   support
+
+    agradecimiento       1.00      0.88      0.93         8
+   buscar_producto       0.91      0.91      0.91        11
+     fuera_dominio       0.50      0.44      0.47        16
+       informacion       0.70      0.82      0.76        34
+  pregunta_empaque       0.70      0.78      0.74         9
+     rastreo_folio       0.90      0.95      0.93        20
+recomendar_empaque       0.50      0.44      0.47         9
+            saludo       1.00      0.50      0.67         8
+
+          accuracy                           0.75       115
+         macro avg       0.78      0.71      0.73       115
+      weighted avg       0.75      0.75      0.74       115
+
+Recuperación top-1 del corpus: 1.000

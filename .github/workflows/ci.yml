@@ -1,0 +1,151 @@
+# Integración continua del proyecto CassyFood (dark kitchen).
+#
+# Se ejecuta en cada push y pull request:
+#   1. backend  → pruebas de Django (recomendador, reglas, ventana, asistente, API).
+#   2. flutter  → flutter analyze + flutter test.
+#   3. builds   → compila la app para Android (APK), web y Windows y deja
+#                 los archivos descargables en Actions → Artifacts.
+#
+# Las pruebas no usan internet: la búsqueda de direcciones (Nominatim) se
+# simula con unittest.mock. Los .joblib deben estar en el repositorio.
+#
+# La raíz del repositorio es la carpeta dark-kitchen/.
+
+name: CI CassyFood
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch: # botón "Run workflow" para correrlo a mano
+
+env:
+  PYTHON_VERSION: "3.14"
+  FLUTTER_VERSION: "3.50.0"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Backend Django
+  # ---------------------------------------------------------------------------
+  backend:
+    name: Pruebas del backend (Django)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cocina
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: cocina/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Revisar configuración de Django
+        run: python manage.py check
+
+      - name: Revisar que no falten migraciones
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Correr pruebas
+        run: python manage.py test empaques
+
+  # ---------------------------------------------------------------------------
+  # 2. App Flutter: análisis y pruebas
+  # ---------------------------------------------------------------------------
+  flutter:
+    name: Análisis y pruebas (Flutter)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app_darkkitchen
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Descargar paquetes
+        run: flutter pub get
+
+      - name: Analizar código
+        run: flutter analyze
+
+      - name: Correr pruebas
+        run: flutter test
+
+  # ---------------------------------------------------------------------------
+  # 3. Compilar la app (solo si las pruebas de Flutter pasan)
+  # ---------------------------------------------------------------------------
+  build-android-web:
+    name: Compilar APK y web
+    needs: flutter
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app_darkkitchen
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Descargar paquetes
+        run: flutter pub get
+
+      - name: Compilar APK (Android)
+        run: flutter build apk --release
+
+      - name: Compilar web
+        run: flutter build web --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cassyfood-android-apk
+          path: app_darkkitchen/build/app/outputs/flutter-apk/app-release.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cassyfood-web
+          path: app_darkkitchen/build/web
+
+  build-windows:
+    name: Compilar Windows
+    needs: flutter
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app_darkkitchen
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Descargar paquetes
+        run: flutter pub get
+
+      - name: Compilar Windows
+        run: flutter build windows --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cassyfood-windows
+          path: app_darkkitchen/build/windows/x64/runner/Release

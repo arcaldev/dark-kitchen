@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recomendar tipo de empaque</title>
+  <style>
+    :root {
+      --fondo: #f4f6f8;
+      --tarjeta: #ffffff;
+      --texto: #1a2332;
+      --muted: #5a6a7a;
+      --borde: #d5dde5;
+      --accento: #0b6e4f;
+      --accento-suave: #e6f4ef;
+      --aviso: #8a4500;
+      --aviso-suave: #fff4e8;
+      --error: #9b1c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.45;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.6rem; }
+    .intro { color: var(--muted); margin: 0 0 1.5rem; max-width: 46rem; }
+    form {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1rem;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    input, select {
+      font: inherit;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .ancho-completo { grid-column: 1 / -1; }
+    .acciones {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: 0.4rem;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      padding: 0.65rem 1.1rem;
+      cursor: pointer;
+    }
+    button.primario { background: var(--accento); color: #fff; }
+    button.secundario { background: #e8eef3; color: var(--texto); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #resultado {
+      margin-top: 1.25rem;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      display: none;
+    }
+    #resultado.visible { display: block; }
+    #resultado.error { border-color: #e2b4b4; background: #fff5f5; }
+    #resultado h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+    #resultado .medio {
+      display: inline-block;
+      background: var(--accento-suave);
+      color: var(--accento);
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.85rem;
+    }
+    .aviso {
+      margin: 0.75rem 0;
+      padding: 0.7rem 0.85rem;
+      background: var(--aviso-suave);
+      border-left: 3px solid var(--aviso);
+      border-radius: 4px;
+      color: #5c3a00;
+      font-size: 0.92rem;
+    }
+    .proceso { margin: 1rem 0 0; padding: 0; list-style: none; }
+    .proceso li {
+      position: relative;
+      padding: 0.85rem 0.85rem 0.85rem 3rem;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+      background: #fafbfc;
+    }
+    .proceso .num {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.85rem;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--accento);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .proceso h3 { margin: 0 0 0.25rem; font-size: 0.98rem; }
+    .proceso p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .barras { margin-top: 0.65rem; }
+    .barra {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr 3.2rem;
+      gap: 0.45rem;
+      align-items: center;
+      margin: 0.28rem 0;
+      font-size: 0.85rem;
+    }
+    .barra .pista {
+      height: 0.55rem;
+      background: #e4e9ee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .barra .lleno {
+      height: 100%;
+      background: var(--accento);
+      border-radius: 999px;
+    }
+    .barra.descartada .lleno { background: #b0b8c0; }
+    .barra.descartada span:first-child { text-decoration: line-through; color: var(--muted); }
+    .descartados { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.88rem; }
+    #resultado pre {
+      margin: 0.85rem 0 0;
+      padding: 0.75rem;
+      background: #f0f3f6;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+    }
+    .nota { color: var(--muted); font-size: 0.88rem; margin-top: 1rem; }
+    code { background: #e8eef3; padding: 0.1rem 0.3rem; border-radius: 4px; }
+    @media (max-width: 640px) {
+      form { grid-template-columns: 1fr; }
+    }
+    .ventana {
+      margin: 0.75rem 0;
+      padding: 0.8rem 1rem;
+      background: var(--accento-suave);
+      border: 1px solid #b9dfd0;
+      border-radius: 8px;
+    }
+    .ventana strong.horas { font-size: 1.35rem; color: var(--accento); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Recomendar tipo de empaque</h1>
+    <p class="intro">
+      El formulario manda el pedido por <code>POST</code> a
+      <code>/empaques/api/recomendar/</code>. Abajo se ve el proceso: el modelo
+      sugiere probabilidades, las reglas descartan lo imposible y la estrategia
+      del empaque arma el plan con la ventana de entrega. Cada consulta se registra
+      como <strong>simulación</strong>; los pedidos de clientes se envían desde la
+      app del administrador.
+    </p>
+
+    <form id="form-pedido">
+      <label>Modelo
+        <select name="modelo" id="modelo">
+          {% for m in modelos %}
+          <option value="{{ m.id }}" {% if not m.listo %}disabled{% endif %}
+            {% if m.id == "arbol" %}selected{% endif %}>
+            {{ m.nombre }}{% if not m.listo %} (aún no entrenado){% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Tipo de platillo
+        <select name="tipo_platillo">
+          {% for t in categorias.tipo_platillo %}
+          <option value="{{ t }}" {% if t == "pizza" %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Distancia (km)
+        <input name="distancia_km" type="number" step="any" min="0.1" max="15" value="8.5" required>
+      </label>
+      <label>Número de platillos
+        <input name="num_platillos" type="number" min="1" max="20" value="2" required>
+      </label>
+      <label>Peso (kg)
+        <input name="peso_kg" type="number" step="any" min="0.05" max="30" value="1.6" required>
+      </label>
+      <label>Temperatura más extrema (°C, 2–85)
+        <input name="temp_servicio_c" type="number" step="any" min="2" max="85" value="75" required>
+      </label>
+      <label>Líquido (%)
+        <input name="porcentaje_liquido" type="number" step="any" min="0" max="100" value="0" required>
+      </label>
+      <label>Hora del pedido (8–23)
+        <input name="hora_pedido" type="number" min="8" max="23" value="20" required>
+      </label>
+      <label>Tiempo de preparación (5–40 min)
+        <input name="tiempo_preparacion_min" type="number" min="5" max="40" value="18" required>
+      </label>
+      <label>Contiene frío
+        <select name="contiene_frio">
+          <option value="0" selected>No</option>
+          <option value="1">Sí</option>
+        </select>
+      </label>
+      <label>Contiene caliente
+        <select name="contiene_caliente">
+          <option value="0">No</option>
+          <option value="1" selected>Sí</option>
+        </select>
+      </label>
+      <label>Crujiente
+        <select name="es_crujiente">
+          <option value="0">No</option>
+          <option value="1" selected>Sí</option>
+        </select>
+      </label>
+
+      <div class="acciones">
+        <button type="submit" class="primario" id="btn-enviar">Recomendar empaque</button>
+        <button type="button" class="secundario" id="btn-pizza">Ejemplo: pizza (pedido.json)</button>
+        <button type="button" class="secundario" id="btn-crujiente">Ejemplo: ramen + gyozas (regla crujiente)</button>
+        <button type="button" class="secundario" id="btn-mixto">Ejemplo: hamburguesas + malteadas (regla frío/caliente)</button>
+      </div>
+    </form>
+
+    <div id="resultado" aria-live="polite"></div>
+    <p class="nota">
+      API: <code>POST /empaques/api/recomendar/</code> con los 11 campos en JSON
+      (opcional: <code>"modelo": "arbol"</code>). Pedidos:
+      <code>GET /empaques/api/pedidos/&lt;folio&gt;/recomendacion/</code> y
+      <code>POST /empaques/api/pedidos/&lt;folio&gt;/enviar/</code>.
+      Empaques: <code>GET /empaques/api/empaques/</code>.
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById("form-pedido");
+    const resultado = document.getElementById("resultado");
+    const btnEnviar = document.getElementById("btn-enviar");
+    const NUMERICOS = [
+      "distancia_km", "num_platillos", "peso_kg", "temp_servicio_c",
+      "porcentaje_liquido", "contiene_frio", "contiene_caliente", "es_crujiente",
+      "hora_pedido", "tiempo_preparacion_min",
+    ];
+
+    function leerPedido() {
+      const datos = Object.fromEntries(new FormData(form).entries());
+      NUMERICOS.forEach((campo) => { datos[campo] = Number(datos[campo]); });
+      return datos;
+    }
+
+    function barras(ranking, descartados) {
+      const fuera = new Set((descartados || []).map((d) => d.empaque));
+      return '<div class="barras">' + ranking.map((item) => {
+        const pct = Math.round(item.confianza * 100);
+        const clase = fuera.has(item.empaque) ? "barra descartada" : "barra";
+        return (
+          '<div class="' + clase + '">' +
+            "<span>" + item.empaque + "</span>" +
+            '<div class="pista"><div class="lleno" style="width:' + pct + '%"></div></div>' +
+            "<span>" + pct + "%</span>" +
+          "</div>"
+        );
+      }).join("") + "</div>";
+    }
+
+    function htmlProceso(cuerpo) {
+      return '<ol class="proceso">' + (cuerpo.proceso || []).map((paso) => {
+        let extra = "";
+        if (paso.ranking) extra += barras(paso.ranking, cuerpo.descartados);
+        if (paso.descartados && paso.descartados.length) {
+          extra += '<ul class="descartados">' + paso.descartados.map((d) =>
+            "<li><strong>" + d.empaque + "</strong> (" + Math.round(d.confianza * 100) +
+            "%): " + d.razon + "</li>"
+          ).join("") + "</ul>";
+        }
+        return (
+          "<li><span class=\"num\">" + paso.paso + "</span>" +
+          "<h3>" + paso.titulo + "</h3>" +
+          "<p>" + paso.detalle + "</p>" + extra + "</li>"
+        );
+      }).join("") + "</ol>";
+    }
+
+    function mostrar(ok, titulo, cuerpo) {
+      resultado.className = "visible" + (ok ? "" : " error");
+      if (!ok) {
+        resultado.innerHTML =
+          "<h2>" + titulo + "</h2><p>" +
+          (cuerpo.error || JSON.stringify(cuerpo)) +
+          "</p><pre>" + JSON.stringify(cuerpo, null, 2) + "</pre>";
+        return;
+      }
+
+      const aviso = cuerpo.corregido_por_reglas
+        ? '<div class="aviso">El modelo prefería <strong>' +
+          cuerpo.preferido_por_modelo +
+          "</strong>, pero las reglas lo descartaron. El modelo sugiere, las reglas deciden.</div>"
+        : "";
+      const plan = cuerpo.plan;
+      const ventana =
+        '<div class="ventana">Ventana de entrega: <strong class="horas">' +
+        plan.ventana.texto + "</strong><br>Sale de cocina a las " +
+        plan.ventana.hora_listo + " · " + plan.minutos_traslado + " min de traslado" +
+        (plan.advertencia ? '<div class="aviso">' + plan.advertencia + "</div>" : "") +
+        "</div>";
+
+      resultado.innerHTML =
+        "<h2>" + titulo + "</h2>" +
+        "<p>Folio: <strong>" + cuerpo.folio + "</strong> · estado: <strong>" +
+        cuerpo.estado + "</strong></p>" +
+        "<p>Modelo usado: <strong>" + cuerpo.modelo_nombre + "</strong></p>" +
+        '<p>Empaque final: <span class="medio">' + cuerpo.empaque + "</span> (" +
+        Math.round(cuerpo.confianza * 100) + "% de confianza)</p>" +
+        "<p>" + cuerpo.motivo + "</p>" +
+        ventana +
+        "<p>Plan: " + plan.indicacion + " · costo $" + plan.costo_empaque_mxn +
+        " · calidad garantizada " + plan.tiempo_max_calidad_min + " min</p>" +
+        aviso +
+        "<h2>Proceso</h2>" +
+        htmlProceso(cuerpo) +
+        "<details><summary>JSON completo</summary><pre>" +
+        JSON.stringify(cuerpo, null, 2) + "</pre></details>";
+    }
+
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      btnEnviar.disabled = true;
+      try {
+        const respuesta = await fetch("/empaques/api/recomendar/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(leerPedido()),
+        });
+        const cuerpo = await respuesta.json();
+        if (!respuesta.ok) {
+          mostrar(false, "Error " + respuesta.status, cuerpo);
+        } else {
+          mostrar(true, "Sugerencia", cuerpo);
+        }
+      } catch (error) {
+        mostrar(false, "No se pudo llamar al servidor", { error: String(error) });
+      } finally {
+        btnEnviar.disabled = false;
+      }
+    });
+
+    function llenar(valores) {
+      Object.entries(valores).forEach(([campo, valor]) => {
+        form.elements[campo].value = valor;
+      });
+      form.requestSubmit();
+    }
+
+    document.getElementById("btn-pizza").addEventListener("click", () => llenar({
+      tipo_platillo: "pizza", distancia_km: 8.5, num_platillos: 2, peso_kg: 1.6,
+      temp_servicio_c: 75, porcentaje_liquido: 0, hora_pedido: 20,
+      tiempo_preparacion_min: 18, contiene_frio: "0", contiene_caliente: "1",
+      es_crujiente: "1",
+    }));
+
+    document.getElementById("btn-crujiente").addEventListener("click", () => llenar({
+      tipo_platillo: "ramen", distancia_km: 6, num_platillos: 3, peso_kg: 2.2,
+      temp_servicio_c: 72, porcentaje_liquido: 60, hora_pedido: 15,
+      tiempo_preparacion_min: 15, contiene_frio: "0", contiene_caliente: "1",
+      es_crujiente: "1",
+    }));
+
+    document.getElementById("btn-mixto").addEventListener("click", () => llenar({
+      tipo_platillo: "hamburguesas", distancia_km: 0.5, num_platillos: 5, peso_kg: 2.4,
+      temp_servicio_c: 60, porcentaje_liquido: 6.5, hora_pedido: 15,
+      tiempo_preparacion_min: 10, contiene_frio: "1", contiene_caliente: "1",
+      es_crujiente: "1",
+    }));
+  </script>
+</body>
+</html>

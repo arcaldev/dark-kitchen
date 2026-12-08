@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Flutter (app_darkkitchen trae su propio .gitignore)
+app_darkkitchen/build/
+
+# Copia vieja de la app que quedó al mover carpetas (borrar a mano)
+proyecto-darkkitchen/
+
+# Varios
+*.log
+.idea/
+.vscode/

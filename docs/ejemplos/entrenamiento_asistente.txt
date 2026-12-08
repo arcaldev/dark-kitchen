@@ -1,0 +1,40 @@
+Frases: 390 · intenciones: 11
+intencion
+buscar_producto        40
+como_pedir             35
+despedida              30
+no_se                  40
+pedir_recomendacion    35
+por_que_empaque        35
+que_es_empaque         35
+rastreo_folio          40
+saludo                 30
+ventana_entrega        35
+zona_reparto           35 
+
+Exactitud (25 % apartado): 0.796
+                     precision    recall  f1-score   support
+
+    buscar_producto       0.78      0.70      0.74        10
+         como_pedir       0.64      1.00      0.78         9
+          despedida       1.00      0.71      0.83         7
+              no_se       0.60      0.60      0.60        10
+pedir_recomendacion       0.62      0.56      0.59         9
+    por_que_empaque       0.80      0.89      0.84         9
+     que_es_empaque       0.90      1.00      0.95         9
+      rastreo_folio       1.00      0.80      0.89        10
+             saludo       1.00      0.86      0.92         7
+    ventana_entrega       0.82      1.00      0.90         9
+       zona_reparto       0.86      0.67      0.75         9
+
+           accuracy                           0.80        98
+          macro avg       0.82      0.80      0.80        98
+       weighted avg       0.81      0.80      0.79        98
+
+Validación cruzada (5 partes): 0.787 ± 0.055
+  (pipeline base del curso con los mismos datos: 0.721)
+
+Exactitud con frases nuevas (25, nunca vistas): 1.0
+
+Guardado en D:\Archivos\Universidad\Semestre 9\Topicos apps moviles y web\dark-kitchen\dark-kitchen\cocina\empaques\modelo\modelo_asistente.joblib
+Reinicien runserver para que Django cargue el modelo nuevo.

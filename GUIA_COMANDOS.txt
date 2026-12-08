@@ -1,0 +1,262 @@
+=====================================================================
+ GUIA DE COMANDOS - Proyecto CassyFood / dark kitchen (matricula 22121351)
+ Django + SQLite + Flutter | Tipo de empaque: bolsa_kraft / caja_termica /
+ hermetico_sellado / kit_dual  + ventana de entrega
+=====================================================================
+Todos los comandos son para PowerShell en Windows.
+Carpeta raiz del proyecto: dark-kitchen
+
+Estructura:
+  dataset-darkkitchen/   generar_dataset.py, entrenar_arbol.py, pedidos_comida.csv
+    asistente/           dataset, corpus y entrenamiento del asistente (Proyecto 2)
+  cocina/                backend Django (app "empaques")
+  app_darkkitchen/       app Flutter (modo cliente y modo administrador)
+  docs/                  documentacion (docs/proyecto2/ = asistente)
+
+Que captura el usuario y que se calcula solo:
+  - El cliente elige: platillo, cantidad, su nombre y su DIRECCION
+    (escrita o moviendo el mapa).
+  - Se calculan solos: la distancia en km desde la cocina (fija en el
+    ITM Morelia, 19.72176, -101.18532), el peso, la temperatura, el
+    liquido y si es crujiente (del platillo), la hora del pedido, y al
+    enviarlo: el empaque y la ventana de entrega.
+  - No hay GPS ni "ubicacion actual": la cocina no se mueve.
+  - Solo se reparte hasta 15 km de la cocina.
+
+IMPORTANTE: el servidor Django necesita INTERNET para buscar la
+direccion escrita (usa OpenStreetMap/Nominatim; es gratuito y no pide
+clave). Las pruebas no lo necesitan: Nominatim se simula con mock.
+
+
+---------------------------------------------------------------------
+ 0. PREPARAR EL ENTORNO (solo la primera vez o en otra PC)
+---------------------------------------------------------------------
+cd dark-kitchen
+
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r cocina/requirements.txt
+
+(Si PowerShell bloquea Activate.ps1, ejecuta antes:)
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+
+---------------------------------------------------------------------
+ 1. DATASET Y MODELO (ya estan generados; solo para regenerar)
+---------------------------------------------------------------------
+cd dataset-darkkitchen
+python generar_dataset.py
+python entrenar_arbol.py --salida ../cocina/empaques/modelo/modelo_empaque.joblib
+cd ..
+
+Resultado: pedidos_comida.csv (3000 filas) y modelo_empaque.joblib.
+Si cambias el modelo, reinicia el servidor Django.
+
+
+---------------------------------------------------------------------
+ 2. BACKEND DJANGO  (TERMINAL 1, dejarla abierta)
+---------------------------------------------------------------------
+cd dark-kitchen
+.venv\Scripts\Activate.ps1
+cd cocina
+
+python manage.py migrate                (crea/actualiza las tablas)
+python manage.py loaddata catalogo
+python manage.py createsuperuser        (solo la primera vez)
+python manage.py test empaques          (opcional: 65 pruebas, sin internet)
+python manage.py runserver 0.0.0.0:8000
+
+Comprobar en el navegador:
+  Formulario web : http://127.0.0.1:8000/empaques/
+  Admin          : http://127.0.0.1:8000/admin/
+                   (Platillos, Pedidos, Cocina y Consultas al asistente)
+
+
+---------------------------------------------------------------------
+ 3. PROBAR LA API CON CURL  (TERMINAL 2, opcional)
+---------------------------------------------------------------------
+cd dark-kitchen\cocina
+
+Catalogo / busqueda / detalle:
+curl.exe http://127.0.0.1:8000/empaques/api/platillos/
+curl.exe "http://127.0.0.1:8000/empaques/api/platillos/?q=ramen"
+curl.exe http://127.0.0.1:8000/empaques/api/platillos/4/
+
+Empaques y cocina:
+curl.exe http://127.0.0.1:8000/empaques/api/empaques/
+curl.exe http://127.0.0.1:8000/empaques/api/cocina/
+
+Buscar una direccion (distancia desde la cocina):
+curl.exe "http://127.0.0.1:8000/empaques/api/direcciones/buscar/?q=Av.%20Madero%20500%20Morelia"
+
+Crear un pedido de cliente (sushi a 8 km; devuelve el FOLIO, pendiente):
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/pedidos/ -H "Content-Type: application/json" -d "{\"platillo_id\": 4, \"cantidad\": 2, \"nombre_cliente\": \"Carla\", \"direccion_envio\": \"Av. Morelos 45, Tarimbaro\", \"latitud\": 19.79366, \"longitud\": -101.18532}"
+
+Ver la recomendacion del pedido (no lo cambia) y enviarlo:
+curl.exe http://127.0.0.1:8000/empaques/api/pedidos/FOLIO/recomendacion/
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/pedidos/FOLIO/enviar/ -H "Content-Type: application/json" -d "{}"
+
+Simular con los 11 campos escritos a mano (no crea pedido de cliente):
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/recomendar/ -H "Content-Type: application/json" --data "@pedido.json"
+
+Consultar por folio (cambia FOLIO por el que devolvio el POST):
+curl.exe http://127.0.0.1:8000/empaques/api/pedidos/FOLIO/
+
+NOTA: en PowerShell escribe curl.exe, no curl.
+
+
+---------------------------------------------------------------------
+ 4. APP FLUTTER  (TERMINAL 3)
+---------------------------------------------------------------------
+cd dark-kitchen\app_darkkitchen
+
+flutter pub get
+flutter analyze                 (opcional)
+flutter test                    (opcional: 20 pruebas)
+
+Abre un emulador de Android (Android Studio > Device Manager) o
+conecta tu celular con depuracion USB, y luego:
+
+flutter devices                 (ver dispositivos disponibles)
+flutter run                     (elige el dispositivo)
+
+Otras opciones:
+flutter run -d chrome           (version web)
+flutter run -d windows          (escritorio; requiere Modo desarrollador)
+
+
+---------------------------------------------------------------------
+ 5. APUNTAR LA APP AL SERVIDOR
+---------------------------------------------------------------------
+En la app: boton de perfil (arriba a la derecha) > Ajustes >
+"Servidor Django" > Guardar > "Probar conexion".
+
+  Donde corre la app           URL
+  ---------------------------  --------------------------------
+  Emulador Android             http://10.0.2.2:8000  (por defecto)
+  Celular fisico (misma WiFi)  http://IP_DE_LA_PC:8000
+  Chrome / Windows             http://127.0.0.1:8000
+
+Para saber la IP de la PC:
+ipconfig        (buscar "Direccion IPv4"; ejemplo 192.168.1.74)
+
+Si el celular no conecta: permitir Python en el Firewall de Windows
+(red privada) y verificar que Django corre con 0.0.0.0:8000.
+
+Cambiar entre Cliente y Administrador: boton de perfil (arriba a la
+derecha) > "Cliente" o "Administrador".
+
+
+---------------------------------------------------------------------
+ 6. RECORRIDO DE PRUEBA
+---------------------------------------------------------------------
+A) Caso corregido por reglas (distancia) - docs/caso_correccion.md, caso A
+   1. Modo Cliente > Inicio > "Sushi California roll" > cantidad 2 >
+      Ordenar.
+   2. Escribe la direccion o mueve el mapa a Tarimbaro (unos 8 km al
+      norte de la cocina) y confirma. Anota el FOLIO.
+   3. Modo Administrador > Pedidos > abre el pedido pendiente.
+      La recomendacion sale KIT DUAL con el aviso de que el modelo
+      preferia bolsa kraft y las reglas lo corrigieron
+      (la bolsa kraft conserva la temperatura solo hasta 3 km).
+   4. Toca "Enviar paquete": el pedido pasa a enviado con su ventana.
+   5. Revisa el registro en:
+      http://127.0.0.1:8000/admin/empaques/pedido/
+
+B) Regla del crujiente (caso B): ramen con gyozas a 6 km.
+C) Regla de frio y caliente (caso C): hamburguesas con malteadas a 500 m.
+   Los dos se prueban en Administrador > Recomendador (simulacion) o
+   con el formulario web http://127.0.0.1:8000/empaques/.
+
+
+---------------------------------------------------------------------
+ 7. PROBLEMAS COMUNES
+---------------------------------------------------------------------
+- "no encontre la direccion": escribe calle, numero, colonia y ciudad,
+  o mueve el mapa hasta tu casa.
+- "solo repartimos hasta 15 km": la direccion queda fuera de la zona.
+- La app no carga nada: Django no esta corriendo o la URL de Ajustes
+  es incorrecta.
+- "No hay conexion con ...":
+  revisar IP, WiFi y Firewall; usar runserver 0.0.0.0:8000.
+- "No encuentro modelo_empaque.joblib" (error 503):
+  ejecutar el paso 1 (entrenar_arbol.py con --salida).
+- Cambiaste el modelo y no se refleja:
+  reiniciar runserver (el modelo se guarda en cache con lru_cache).
+- Puerto 8000 ocupado:
+  usar otro, p. ej. runserver 0.0.0.0:8001, y cambiar la URL en la app.
+
+
+---------------------------------------------------------------------
+ 8. DOCUMENTACION Y CAPTURAS
+---------------------------------------------------------------------
+docs/analisis_patrones.md   patrones de diseno (backend y Flutter)
+docs/caso_correccion.md     3 casos reales donde las reglas corrigen al modelo
+docs/comparacion.md         comparacion con el proyecto de clase
+docs/capturas.md            lista de capturas que debes tomar
+cocina/README.md            README del backend (endpoints y JSON)
+=====================================================================
+
+
+=====================================================================
+ PROYECTO 2 - ASISTENTE DEL COMPRADOR (chat)
+=====================================================================
+
+---------------------------------------------------------------------
+ 9. ENTRENAR EL ASISTENTE (ya esta entrenado; solo para regenerar)
+---------------------------------------------------------------------
+cd dark-kitchen\dataset-darkkitchen\asistente
+python entrenar_asistente.py
+
+Imprime la exactitud del clasificador de intenciones y la
+recuperacion top-1 del corpus, y guarda:
+  cocina\empaques\modelo\modelo_asistente.joblib
+  cocina\empaques\modelo\corpus_asistente.joblib
+Metricas en: dataset-darkkitchen\asistente\metricas_asistente.txt
+Despues de reentrenar, reinicia runserver.
+
+(Si la consola marca UnicodeEncodeError al imprimir flechas, ejecuta
+antes:  $env:PYTHONIOENCODING = "utf-8")
+
+Para mejorar el bot: agrega frases a preguntas_comprador.csv
+(texto,intencion) o secciones "## ..." a los .md de corpus\,
+y vuelve a entrenar.
+
+
+---------------------------------------------------------------------
+ 10. MIGRAR (una sola vez, por la tabla nueva del asistente)
+---------------------------------------------------------------------
+cd dark-kitchen\cocina
+python manage.py migrate
+
+
+---------------------------------------------------------------------
+ 11. PROBAR EL ASISTENTE CON CURL (opcional)
+---------------------------------------------------------------------
+cd dark-kitchen\cocina
+
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"hola\"}"
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"donde esta mi pedido BEC4EEDB\"}"
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"por que salio en ese empaque\", \"folio_contexto\": \"BEC4EEDB\"}"
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"tienen tacos baratos\"}"
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"que es el kit dual\"}"
+curl.exe -X POST http://127.0.0.1:8000/empaques/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"receta de pastel\"}"
+
+(Usa un folio que exista en tu base; BEC4EEDB es el del caso documentado.)
+
+
+---------------------------------------------------------------------
+ 12. EL CHAT EN LA APP
+---------------------------------------------------------------------
+Modo Cliente > pestana AYUDA (barra inferior). Prueba:
+  hola
+  donde esta mi pedido <TU FOLIO>      -> tarjeta del pedido + VER SEGUIMIENTO
+  por que va en ese empaque?           -> usa el folio anterior
+  tienen tacos baratos                 -> platillos del catalogo
+  que es el kit dual                   -> respuesta con su fuente
+  que empaque me conviene para alitas  -> NO decide: remite al recomendador
+  receta de pastel                     -> fuera de tema
+Bajo cada respuesta se ve la intencion y la confianza.
+Bitacora: http://127.0.0.1:8000/admin/empaques/consultaasistente/
+Capturas: docs\proyecto2\capturas_proyecto2.md
+=====================================================================

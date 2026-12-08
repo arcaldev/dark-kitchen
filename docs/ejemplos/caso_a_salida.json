@@ -1,0 +1,60 @@
+{
+  "empaque": "kit_dual",
+  "motivo": "árbol de decisión, confianza 10%; se descartó bolsa_kraft porque el cliente está a 7.99 km y el empaque conserva la temperatura hasta 3 km",
+  "modelo": "arbol",
+  "modelo_nombre": "Árbol de decisión",
+  "preferido_por_modelo": "bolsa_kraft",
+  "confianza": 0.1,
+  "corregido_por_reglas": true,
+  "ranking": [
+    {
+      "empaque": "bolsa_kraft",
+      "confianza": 0.8
+    },
+    {
+      "empaque": "hermetico_sellado",
+      "confianza": 0.1
+    },
+    {
+      "empaque": "kit_dual",
+      "confianza": 0.1
+    },
+    {
+      "empaque": "caja_termica",
+      "confianza": 0.0
+    }
+  ],
+  "descartados": [
+    {
+      "empaque": "bolsa_kraft",
+      "confianza": 0.8,
+      "razon": "el cliente está a 7.99 km y el empaque conserva la temperatura hasta 3 km"
+    },
+    {
+      "empaque": "hermetico_sellado",
+      "confianza": 0.1,
+      "razon": "el cliente está a 7.99 km y el empaque conserva la temperatura hasta 7 km"
+    }
+  ],
+  "empaque_recomendado": "kit_dual",
+  "plan": {
+    "empaque": "kit_dual",
+    "nombre": "Kit dual",
+    "distancia_km": 7.99,
+    "minutos_traslado": 24,
+    "costo_empaque_mxn": 25.0,
+    "indicacion": "usar los dos compartimentos fríos con gel refrigerante y cerrar bien",
+    "tiempo_max_calidad_min": 55,
+    "ventana": {
+      "hora_listo": "23:20",
+      "inicio": "23:44",
+      "fin": "23:59",
+      "margen_min": 15,
+      "texto": "23:44 - 23:59"
+    },
+    "advertencia": null
+  },
+  "folio": "BEC4EEDB",
+  "estado": "enviado",
+  "enviado_en": "2026-12-07T05:17:10.956407+00:00"
+}

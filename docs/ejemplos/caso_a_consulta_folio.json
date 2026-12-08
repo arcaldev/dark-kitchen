@@ -1,0 +1,97 @@
+{
+  "folio": "BEC4EEDB",
+  "estado": "enviado",
+  "platillo": {
+    "id": 4,
+    "nombre": "Sushi California roll",
+    "tipo_platillo": "sushi",
+    "peso_kg": 0.35,
+    "temp_servicio_c": 6.0,
+    "porcentaje_liquido": 3.0,
+    "es_crujiente": 0,
+    "es_frio": 1,
+    "tiempo_preparacion_min": 20,
+    "precio_mxn": 139.0,
+    "disponible": true,
+    "descripcion": "8 piezas de arroz, surimi, aguacate, pepino y ajonjolí, con salsa de soya y wasabi aparte. Picante: nada (wasabi opcional). No es vegetariano."
+  },
+  "cantidad": 2,
+  "nombre_cliente": "Carla",
+  "direccion_envio": "Av. Morelos 45, Tarímbaro",
+  "interior": "",
+  "codigo_postal": "58880",
+  "latitud": 19.79366,
+  "longitud": -101.18532,
+  "distancia_km": 7.99,
+  "total_mxn": 278.0,
+  "creado": "2026-12-07T05:17:09.958310+00:00",
+  "enviado_en": "2026-12-07T05:17:10.956407+00:00",
+  "recomendacion": {
+    "empaque": "kit_dual",
+    "empaque_recomendado": "kit_dual",
+    "preferido_por_modelo": "bolsa_kraft",
+    "confianza": 0.1,
+    "corregido_por_reglas": true,
+    "motivo": "árbol de decisión, confianza 10%; se descartó bolsa_kraft porque el cliente está a 7.99 km y el empaque conserva la temperatura hasta 3 km",
+    "ranking": [
+      {
+        "empaque": "bolsa_kraft",
+        "confianza": 0.8
+      },
+      {
+        "empaque": "hermetico_sellado",
+        "confianza": 0.1
+      },
+      {
+        "empaque": "kit_dual",
+        "confianza": 0.1
+      },
+      {
+        "empaque": "caja_termica",
+        "confianza": 0.0
+      }
+    ],
+    "descartados": [
+      {
+        "empaque": "bolsa_kraft",
+        "confianza": 0.8,
+        "razon": "el cliente está a 7.99 km y el empaque conserva la temperatura hasta 3 km"
+      },
+      {
+        "empaque": "hermetico_sellado",
+        "confianza": 0.1,
+        "razon": "el cliente está a 7.99 km y el empaque conserva la temperatura hasta 7 km"
+      }
+    ],
+    "plan": {
+      "empaque": "kit_dual",
+      "nombre": "Kit dual",
+      "distancia_km": 7.99,
+      "minutos_traslado": 24,
+      "costo_empaque_mxn": 25.0,
+      "indicacion": "usar los dos compartimentos fríos con gel refrigerante y cerrar bien",
+      "tiempo_max_calidad_min": 55,
+      "ventana": {
+        "hora_listo": "23:20",
+        "inicio": "23:44",
+        "fin": "23:59",
+        "margen_min": 15,
+        "texto": "23:44 - 23:59"
+      },
+      "advertencia": null
+    },
+    "entradas": {
+      "distancia_km": 7.99,
+      "num_platillos": 2,
+      "peso_kg": 0.7,
+      "temp_servicio_c": 6.0,
+      "porcentaje_liquido": 3.0,
+      "contiene_frio": 1,
+      "contiene_caliente": 0,
+      "es_crujiente": 0,
+      "hora_pedido": 23,
+      "tiempo_preparacion_min": 20,
+      "tipo_platillo": "sushi"
+    }
+  }
+}

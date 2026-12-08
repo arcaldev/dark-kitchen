@@ -1,0 +1,24 @@
+{
+  "intencion": "por_que_empaque",
+  "respuesta": "Tu pedido BEC4EEDB va en kit dual porque es el que mejor conserva la temperatura de tu comida en el trayecto hasta tu domicilio. Es un empaque con dos compartimentos aislados, uno para lo caliente y otro para lo frío, para que cada cosa llegue a su temperatura.",
+  "folio": "BEC4EEDB",
+  "fuente": "pedido",
+  "acciones": [
+    {
+      "tipo": "ver_pedido",
+      "folio": "BEC4EEDB",
+      "texto": "Ver pedido BEC4EEDB"
+    }
+  ],
+  "pedido": {
+    "folio": "BEC4EEDB",
+    "estado": "enviado",
+    "platillo": "Sushi California roll",
+    "cantidad": 2,
+    "total_mxn": 278.0,
+    "recibido": "23:17",
+    "empaque": "Kit dual",
+    "enviado": "23:17",
+    "llega_entre": "23:44 - 23:59"
+  }
+}

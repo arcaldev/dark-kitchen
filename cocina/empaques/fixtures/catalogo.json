@@ -1,0 +1,172 @@
+[
+  {
+    "model": "empaques.cocina",
+    "pk": 1,
+    "fields": {
+      "nombre": "CassyFood",
+      "direccion": "Instituto Tecnológico de Morelia, Av. Tecnológico 1500, Morelia, Mich.",
+      "latitud": 19.72176,
+      "longitud": -101.18532
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 1,
+    "fields": {
+      "nombre": "Hamburguesa clásica con papas",
+      "tipo_platillo": "hamburguesas",
+      "peso_kg": 0.45,
+      "temp_servicio_c": 68,
+      "porcentaje_liquido": 2,
+      "es_crujiente": true,
+      "tiempo_preparacion_min": 15,
+      "precio_mxn": "149.00",
+      "disponible": true,
+      "descripcion": "Carne de res de 150 g, queso cheddar, lechuga, jitomate, cebolla y pepinillos en pan brioche, con papas fritas. Picante: nada. No es vegetariana."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 2,
+    "fields": {
+      "nombre": "Pizza de pepperoni mediana",
+      "tipo_platillo": "pizza",
+      "peso_kg": 0.8,
+      "temp_servicio_c": 75,
+      "porcentaje_liquido": 0,
+      "es_crujiente": true,
+      "tiempo_preparacion_min": 18,
+      "precio_mxn": "189.00",
+      "disponible": true,
+      "descripcion": "Masa delgada horneada en horno de piedra con salsa de tomate, mozzarella y pepperoni. Picante: bajo. No es vegetariana."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 3,
+    "fields": {
+      "nombre": "Ramen tonkotsu",
+      "tipo_platillo": "ramen",
+      "peso_kg": 0.75,
+      "temp_servicio_c": 80,
+      "porcentaje_liquido": 65,
+      "es_crujiente": false,
+      "tiempo_preparacion_min": 14,
+      "precio_mxn": "175.00",
+      "disponible": true,
+      "descripcion": "Caldo de hueso de cerdo cocido 12 horas, fideos, chashu de cerdo, huevo marinado, cebollín y alga nori. Picante: bajo (aceite de chile aparte). No es vegetariano."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 4,
+    "fields": {
+      "nombre": "Sushi California roll",
+      "tipo_platillo": "sushi",
+      "peso_kg": 0.35,
+      "temp_servicio_c": 6,
+      "porcentaje_liquido": 3,
+      "es_crujiente": false,
+      "tiempo_preparacion_min": 20,
+      "precio_mxn": "139.00",
+      "disponible": true,
+      "descripcion": "8 piezas de arroz, surimi, aguacate, pepino y ajonjolí, con salsa de soya y wasabi aparte. Picante: nada (wasabi opcional). No es vegetariano."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 5,
+    "fields": {
+      "nombre": "Tacos al pastor (orden de 4)",
+      "tipo_platillo": "tacos",
+      "peso_kg": 0.4,
+      "temp_servicio_c": 62,
+      "porcentaje_liquido": 12,
+      "es_crujiente": false,
+      "tiempo_preparacion_min": 10,
+      "precio_mxn": "99.00",
+      "disponible": true,
+      "descripcion": "Tortilla de maíz con cerdo al pastor, piña, cebolla y cilantro, con salsa verde y salsa roja. Picante: medio. No es vegetariano."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 6,
+    "fields": {
+      "nombre": "Tacos dorados de papa",
+      "tipo_platillo": "tacos",
+      "peso_kg": 0.35,
+      "temp_servicio_c": 65,
+      "porcentaje_liquido": 5,
+      "es_crujiente": true,
+      "tiempo_preparacion_min": 12,
+      "precio_mxn": "89.00",
+      "disponible": true,
+      "descripcion": "Cuatro tacos fritos rellenos de papa con crema, queso fresco, lechuga y salsa roja aparte. Picante: medio. Sí es vegetariano."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 7,
+    "fields": {
+      "nombre": "Ensalada César con pollo",
+      "tipo_platillo": "ensaladas",
+      "peso_kg": 0.4,
+      "temp_servicio_c": 7,
+      "porcentaje_liquido": 6,
+      "es_crujiente": false,
+      "tiempo_preparacion_min": 8,
+      "precio_mxn": "119.00",
+      "disponible": true,
+      "descripcion": "Lechuga romana, pechuga de pollo a la plancha, crutones, queso parmesano y aderezo César aparte. Picante: nada. No es vegetariana."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 8,
+    "fields": {
+      "nombre": "Mochi helado (3 piezas)",
+      "tipo_platillo": "postres",
+      "peso_kg": 0.2,
+      "temp_servicio_c": 3,
+      "porcentaje_liquido": 0,
+      "es_crujiente": false,
+      "tiempo_preparacion_min": 5,
+      "precio_mxn": "79.00",
+      "disponible": true,
+      "descripcion": "Bolitas de masa de arroz rellenas de helado de té verde, fresa y mango. Se sirven congeladas. Picante: nada. Sí es vegetariano."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 9,
+    "fields": {
+      "nombre": "Malteada de fresa",
+      "tipo_platillo": "postres",
+      "peso_kg": 0.5,
+      "temp_servicio_c": 4,
+      "porcentaje_liquido": 90,
+      "es_crujiente": false,
+      "tiempo_preparacion_min": 5,
+      "precio_mxn": "69.00",
+      "disponible": true,
+      "descripcion": "Bebida fría de 500 ml con helado de vainilla, leche y fresas naturales, con crema batida. Picante: nada. Sí es vegetariana."
+    }
+  },
+  {
+    "model": "empaques.platillo",
+    "pk": 10,
+    "fields": {
+      "nombre": "Alitas búfalo (10 piezas)",
+      "tipo_platillo": "alitas",
+      "peso_kg": 0.6,
+      "temp_servicio_c": 70,
+      "porcentaje_liquido": 5,
+      "es_crujiente": true,
+      "tiempo_preparacion_min": 20,
+      "precio_mxn": "159.00",
+      "disponible": true,
+      "descripcion": "Alitas de pollo fritas y bañadas en salsa búfalo, con apio, zanahoria y aderezo ranch. Picante: alto. No son vegetarianas."
+    }
+  }
+]

@@ -1,0 +1,459 @@
+texto,intencion
+hola,saludo
+holi,saludo
+hola buenas,saludo
+buenas tardes,saludo
+buenos dias,saludo
+buenas noches,saludo
+hey,saludo
+que tal,saludo
+qué onda,saludo
+hola cassyfood,saludo
+hola hay alguien ahi?,saludo
+buen día,saludo
+saludos,saludo
+holaaa,saludo
+hola necesito ayuda,saludo
+hola me pueden ayudar,saludo
+ey que tal,saludo
+buenas,saludo
+hola asistente,saludo
+qué hay,saludo
+gracias,agradecimiento
+muchas gracias,agradecimiento
+gracias bye,agradecimiento
+adios,agradecimiento
+adiós gracias por todo,agradecimiento
+hasta luego,agradecimiento
+nos vemos,agradecimiento
+eso es todo gracias,agradecimiento
+ok gracias ya quedó,agradecimiento
+perfecto muchas gracias,agradecimiento
+bye,agradecimiento
+chao,agradecimiento
+ya no necesito nada,agradecimiento
+listo gracias,agradecimiento
+te agradezco,agradecimiento
+gracias por la ayuda,agradecimiento
+hasta pronto,agradecimiento
+genial gracias,agradecimiento
+excelente servicio gracias,agradecimiento
+me voy gracias,agradecimiento
+donde esta mi pedido A1A244D1,rastreo_folio
+como va mi pedido 3FA9C21B,rastreo_folio
+rastrear folio 9B07E1C4,rastreo_folio
+estado del pedido 50CA558C,rastreo_folio
+quiero ver mi pedido,rastreo_folio
+y mi pedido?,rastreo_folio
+ya salió mi comida?,rastreo_folio
+ya enviaron mi orden?,rastreo_folio
+mi folio es 277F89C1,rastreo_folio
+consultar folio,rastreo_folio
+como va el envio de mi comida,rastreo_folio
+ya mandaron mi pedido 6104A70B?,rastreo_folio
+seguimiento de mi orden,rastreo_folio
+quiero rastrear mi pedido,rastreo_folio
+mi pedido sigue pendiente?,rastreo_folio
+1B434627,rastreo_folio
+que paso con mi orden FE106EC5,rastreo_folio
+ya aceptaron mi pedido?,rastreo_folio
+revisa mi folio 2A93A374 porfa,rastreo_folio
+en que estado esta mi orden,rastreo_folio
+mi comida no llega y ya pague,rastreo_folio
+dónde rayos está mi pedido,rastreo_folio
+checa mi pedido 3A73AA46,rastreo_folio
+ya va en camino mi pedido?,rastreo_folio
+pedido D2757CBE,rastreo_folio
+a que hora llega mi pedido,rastreo_folio
+a qué hora me llega la comida,rastreo_folio
+cuanto tarda en llegar mi orden 1B434627,rastreo_folio
+en cuanto tiempo llega,rastreo_folio
+cual es la ventana de entrega de mi pedido,rastreo_folio
+a que hora estará aquí mi pedido FE106EC5,rastreo_folio
+cuánto falta para que llegue,rastreo_folio
+mi pedido llega antes de las 8?,rastreo_folio
+hora estimada de entrega,rastreo_folio
+cuantos minutos tarda el repartidor,rastreo_folio
+a que hora sale de la cocina mi comida,rastreo_folio
+tiempo de entrega de mi orden 6104A70B,rastreo_folio
+llegará caliente a tiempo?,rastreo_folio
+entre que horas llega mi pedido,rastreo_folio
+cuando llega mi comida 277F89C1,rastreo_folio
+cuanto se tarda el envío,rastreo_folio
+ya casi llega?,rastreo_folio
+hora de llegada del pedido 50CA558C,rastreo_folio
+a qué hora queda listo mi platillo,rastreo_folio
+tengo hambre a que hora llega,rastreo_folio
+por que me salio caja termica,pregunta_empaque
+por qué mi pedido va en kit dual,pregunta_empaque
+por que eligieron ese empaque,pregunta_empaque
+por que me pusieron hermetico sellado en el pedido 1B434627,pregunta_empaque
+por qué no me lo mandaron en bolsa kraft,pregunta_empaque
+explicame el empaque de mi orden FE106EC5,pregunta_empaque
+quien decidio el empaque de mi pedido,pregunta_empaque
+por que cambiaron el empaque,pregunta_empaque
+por que corrigieron mi empaque,pregunta_empaque
+en que empaque va mi pedido 6104A70B,pregunta_empaque
+que empaque le tocó a mi orden,pregunta_empaque
+por qué el sistema eligió kit dual y no bolsa,pregunta_empaque
+están seguros de que ese empaque es el bueno,pregunta_empaque
+por que me cobraron un empaque mas caro,pregunta_empaque
+mi sushi va en kit dual por qué,pregunta_empaque
+por que descartaron la bolsa kraft en mi pedido,pregunta_empaque
+con que empaque mandaron mi comida 277F89C1,pregunta_empaque
+razon del empaque de mi pedido,pregunta_empaque
+por qué salió ese empaque si yo pedí poco,pregunta_empaque
+por que mi ramen va en hermetico,pregunta_empaque
+que es el kit dual,informacion
+qué es una caja térmica,informacion
+para que sirve el hermetico sellado,informacion
+que es la bolsa kraft,informacion
+que empaques usan,informacion
+cuantos tipos de empaque tienen,informacion
+cuánto aguanta la caja termica,informacion
+la bolsa kraft aguanta caldos?,informacion
+hasta cuantos km conserva la temperatura el kit dual,informacion
+cuanto peso soporta el hermetico,informacion
+diferencia entre caja termica y kit dual,informacion
+el hermetico sirve para sopas?,informacion
+en qué consiste el kit dual,informacion
+que empaque es mejor para bebidas,informacion
+explicame los empaques,informacion
+como son sus empaques,informacion
+cuanto cuesta el empaque kit dual,informacion
+la caja térmica mantiene lo frío?,informacion
+que tan buena es la bolsa de papel,informacion
+cuánto tiempo aguanta la comida en la bolsa kraft,informacion
+que tienen de comer,buscar_producto
+que productos hay,buscar_producto
+quiero ver el menu,buscar_producto
+tienen algo vegetariano,buscar_producto
+qué platillos picantes tienen,buscar_producto
+tienen pizza,buscar_producto
+el ramen pica?,buscar_producto
+cuanto cuesta la hamburguesa,buscar_producto
+quiero algo barato,buscar_producto
+tienen postres,buscar_producto
+recomiéndame algo para cenar,buscar_producto
+que lleva la ensalada cesar,buscar_producto
+tienen sushi,buscar_producto
+hay tacos?,buscar_producto
+quiero algo frío,buscar_producto
+qué bebidas tienen,buscar_producto
+las alitas son picosas?,buscar_producto
+precio de la malteada,buscar_producto
+tienen algo sin carne,buscar_producto
+qué ingredientes tiene el pastor,buscar_producto
+busco algo ligero,buscar_producto
+el mochi está disponible?,buscar_producto
+tienen comida japonesa,buscar_producto
+se me antoja algo dulce,buscar_producto
+cual es el platillo mas barato,buscar_producto
+como hago un pedido,informacion
+como pido comida,informacion
+quiero ordenar,informacion
+como ordeno una pizza,informacion
+cómo compro,informacion
+pasos para hacer un pedido,informacion
+donde pongo mi direccion,informacion
+como marco mi casa en el mapa,informacion
+cómo consigo un folio,informacion
+donde veo mi folio,informacion
+como pago,informacion
+quiero pedir dos ramen como le hago,informacion
+puedo pedir varios platillos,informacion
+como cambio la cantidad,informacion
+no se como usar la app,informacion
+donde veo mis pedidos,informacion
+como hago mi primera orden,informacion
+ayuda para ordenar,informacion
+cómo funciona cassyfood,informacion
+como se usa esto,informacion
+hasta donde reparten,informacion
+llegan a tarimbaro?,informacion
+reparten en el centro de morelia,informacion
+cual es su zona de entrega,informacion
+mi casa esta a 20 km llegan?,informacion
+donde esta la cocina,informacion
+de donde sale la comida,informacion
+qué tan lejos está la cocina,informacion
+cuántos kilómetros cubren,informacion
+hacen envios fuera de la ciudad,informacion
+llegan hasta el aeropuerto,informacion
+por que no me deja pedir dice fuera de zona,informacion
+cual es la direccion de la cocina,informacion
+estoy en altozano me llega,informacion
+cuál es el radio de reparto,informacion
+reparten a domicilio en toda morelia,informacion
+mi direccion esta muy lejos?,informacion
+donde estan ubicados,informacion
+la cocina esta en el tec?,informacion
+a cuántos km estoy de ustedes,informacion
+que empaque me conviene para 3 ramen a 9 km,recomendar_empaque
+recomiendame un empaque,recomendar_empaque
+en qué empaque mandarían unas alitas a 10 km,recomendar_empaque
+qué empaque le pondrán a mi pedido,recomendar_empaque
+puedo elegir el empaque,recomendar_empaque
+quiero que me lo manden en bolsa kraft,recomendar_empaque
+mándamelo en kit dual,recomendar_empaque
+decide tú el empaque de mi pizza,recomendar_empaque
+que empaque usarian para sushi y malteada juntos,recomendar_empaque
+sugiere un empaque para sopa,recomendar_empaque
+cual empaque me toca si vivo lejos,recomendar_empaque
+calcula el empaque para mi orden,recomendar_empaque
+quiero simular un pedido,recomendar_empaque
+predice el empaque de 2 hamburguesas a 5 km,recomendar_empaque
+qué empaque usarían para un postre,recomendar_empaque
+cambia mi empaque a caja termica,recomendar_empaque
+que empaque saldria para tacos a 12 km,recomendar_empaque
+me puedes recomendar el empaque ideal,recomendar_empaque
+elige tú el empaque de mi pedido,recomendar_empaque
+qué empaque conviene para comida caliente lejos,recomendar_empaque
+cual es el clima en marte,fuera_dominio
+receta de pastel,fuera_dominio
+quien gano el partido,fuera_dominio
+cuéntame un chiste,fuera_dominio
+cuanto es 2 mas 2,fuera_dominio
+quien es el presidente,fuera_dominio
+que hora es en japon,fuera_dominio
+recomiéndame una película,fuera_dominio
+eres un robot?,fuera_dominio
+cómo se hace un pastel de chocolate,fuera_dominio
+dame la receta de los tacos al pastor,fuera_dominio
+qué opinas de la política,fuera_dominio
+traduce hello al español,fuera_dominio
+asdfgh,fuera_dominio
+ayúdame con mi tarea de matemáticas,fuera_dominio
+cual es la capital de francia,fuera_dominio
+quiero comprar un celular,fuera_dominio
+vendes ropa?,fuera_dominio
+eres tonto,fuera_dominio
+háblame de futbol,fuera_dominio
+como arreglo mi computadora,fuera_dominio
+quiero reservar un hotel,fuera_dominio
+cuantos años tienes,fuera_dominio
+escribe un poema,fuera_dominio
+qué día es hoy,fuera_dominio
+hola quiero preguntar algo,saludo
+hola buenas tardes tengo una duda,saludo
+buenas noches cassyfood,saludo
+hola que tal estas,saludo
+hola hola,saludo
+muy buenos días,saludo
+hola amigo,saludo
+hello,saludo
+hi,saludo
+qué tal buenas tardes,saludo
+gracias crack,agradecimiento
+va gracias nos vemos,agradecimiento
+mil gracias,agradecimiento
+ok ya entendí gracias,agradecimiento
+de acuerdo gracias adiós,agradecimiento
+hasta mañana,agradecimiento
+gracias que tengas buen día,agradecimiento
+sale gracias,agradecimiento
+gracias eso era todo,agradecimiento
+bye bye,agradecimiento
+y mi orden 6104A70B,rastreo_folio
+ya va mi pedido?,rastreo_folio
+mi pedido ya fue enviado?,rastreo_folio
+info de mi pedido 3A73AA46,rastreo_folio
+que estatus tiene mi folio 50CA558C,rastreo_folio
+busca mi pedido,rastreo_folio
+mi orden ya salio de la cocina?,rastreo_folio
+quiero saber de mi pedido,rastreo_folio
+ya pedí y no me dicen nada,rastreo_folio
+detalle del folio 1B434627,rastreo_folio
+mi pedido se perdió?,rastreo_folio
+rastreo,rastreo_folio
+seguimiento folio FE106EC5,rastreo_folio
+ya despacharon mi pedido,rastreo_folio
+mi pedido ya lo aceptó la cocina?,rastreo_folio
+cuál es la hora de entrega,rastreo_folio
+a qué hora me lo entregan,rastreo_folio
+cuanto tiempo de traslado tiene mi pedido,rastreo_folio
+mi pedido 3A73AA46 a que hora llega,rastreo_folio
+a que hora llega el repartidor,rastreo_folio
+cuánto se tardan en entregar,rastreo_folio
+llega en media hora?,rastreo_folio
+cuál es el horario estimado de mi orden,rastreo_folio
+a que hora debo estar en casa para recibirlo,rastreo_folio
+mi comida llega antes de que se enfríe?,rastreo_folio
+tiempo estimado de llegada,rastreo_folio
+cuándo me entregan la orden 50CA558C,rastreo_folio
+a qué hora estará lista mi orden,rastreo_folio
+cuantos minutos faltan,rastreo_folio
+de que hora a que hora llega,rastreo_folio
+explícame por qué ese empaque,pregunta_empaque
+por qué mi orden 3A73AA46 lleva caja termica,pregunta_empaque
+eligieron mal mi empaque por qué,pregunta_empaque
+qué empaque llevó mi pedido,pregunta_empaque
+por qué no usaron el hermetico,pregunta_empaque
+por qué me tocó ese empaque,pregunta_empaque
+cual fue el motivo del empaque,pregunta_empaque
+por qué corrigieron el empaque de mi pedido,pregunta_empaque
+mis alitas por qué van en caja térmica,pregunta_empaque
+no entiendo por qué kit dual,pregunta_empaque
+qué empaques descartaron para mi pedido,pregunta_empaque
+justifica el empaque de mi folio 50CA558C,pregunta_empaque
+por qué el empaque de mi pedido es ese,pregunta_empaque
+en qué viene empacada mi comida,pregunta_empaque
+mi pedido por qué salió en bolsa kraft,pregunta_empaque
+qué significa kit dual,informacion
+cuánto líquido aguanta la caja termica,informacion
+el kit dual separa frio y caliente?,informacion
+que tan lejos aguanta la bolsa kraft,informacion
+caracteristicas del hermetico sellado,informacion
+qué empaque aguanta más peso,informacion
+para qué sirve la caja térmica,informacion
+qué es mejor bolsa kraft o caja térmica,informacion
+cuál empaque tiene más autonomía,informacion
+cuánto cuesta cada empaque,informacion
+qué empaque sirve para caldos,informacion
+el hermetico humedece lo crujiente?,informacion
+cuántos minutos aguanta el kit dual,informacion
+info de los empaques,informacion
+los empaques son reciclables?,informacion
+qué hay en el menú,buscar_producto
+dame el catálogo,buscar_producto
+tienen alitas,buscar_producto
+qué tan picosos son los tacos al pastor,buscar_producto
+la hamburguesa trae papas?,buscar_producto
+quiero algo caliente,buscar_producto
+qué es vegetariano,buscar_producto
+tienen ramen,buscar_producto
+qué postre me recomiendas,buscar_producto
+cuánto cuesta la pizza,buscar_producto
+lista de platillos,buscar_producto
+tienen ensaladas,buscar_producto
+el sushi trae wasabi,buscar_producto
+quiero algo que no pique,buscar_producto
+que platillos tienen disponibles,buscar_producto
+cómo hago para comprar,informacion
+dónde le pico para ordenar,informacion
+quiero hacer un pedido nuevo,informacion
+cómo agrego mi dirección,informacion
+cómo pido a domicilio,informacion
+explícame cómo ordenar,informacion
+qué datos necesito para pedir,informacion
+cómo se hace una orden,informacion
+tengo que registrarme para pedir,informacion
+cómo encuentro mi folio,informacion
+cómo veo el estado de mis órdenes en la app,informacion
+aceptan efectivo,informacion
+en dónde escribo mi nombre,informacion
+como pido más de uno,informacion
+cómo regreso a mis pedidos,informacion
+cuál es su cobertura,informacion
+hasta cuántos km llegan,informacion
+me llega si vivo en charo,informacion
+llegan a la salida a salamanca,informacion
+donde queda cassyfood,informacion
+cuál es la ubicación de la cocina,informacion
+reparten en tenencia morelos,informacion
+la app dice que estoy fuera de zona,informacion
+cuántos km hay de la cocina a mi casa,informacion
+qué tan lejos reparten,informacion
+desde dónde mandan la comida,informacion
+hacen envíos a pátzcuaro,informacion
+cubren santa maría,informacion
+qué zonas cubren,informacion
+mi colonia está dentro del área de entrega,informacion
+qué empaque recomiendas para una pizza grande a 8 km,recomendar_empaque
+quiero escoger yo el empaque,recomendar_empaque
+puedes calcular qué empaque necesito,recomendar_empaque
+en qué empaque mandarías 4 malteadas,recomendar_empaque
+mi pedido va a ir en kit dual verdad,recomendar_empaque
+ponle caja termica a mi orden,recomendar_empaque
+qué empaque le darían a un sushi a 12 km,recomendar_empaque
+recomiéndame empaque para comida fría y caliente,recomendar_empaque
+haz la recomendación de empaque,recomendar_empaque
+cuál empaque me asignarán,recomendar_empaque
+adivina el empaque de mi pedido,recomendar_empaque
+quiero bolsa kraft para mi ramen,recomendar_empaque
+qué empaque me conviene,recomendar_empaque
+saca el empaque de mi pedido,recomendar_empaque
+qué empaque saldría para mi pedido pendiente,recomendar_empaque
+cuál es el sentido de la vida,fuera_dominio
+pon música,fuera_dominio
+cómo está el clima hoy,fuera_dominio
+cuánto cuesta el dólar,fuera_dominio
+recomiéndame un libro,fuera_dominio
+me siento triste,fuera_dominio
+quién te creó,fuera_dominio
+juguemos algo,fuera_dominio
+qué es la fotosíntesis,fuera_dominio
+cómo invierto en bolsa,fuera_dominio
+dónde queda la playa más cercana,fuera_dominio
+quiero un taxi,fuera_dominio
+xyz,fuera_dominio
+pásame tu número,fuera_dominio
+qué opinas de los gatos,fuera_dominio
+oye hola,saludo
+buenas tardes cassyfood,saludo
+muchas gracias por todo,agradecimiento
+ok bye,agradecimiento
+como va el pedido 7C3D90AA,rastreo_folio
+ya salio mi orden?,rastreo_folio
+estado de mi folio,rastreo_folio
+a que hora llega el pedido 7C3D90AA,rastreo_folio
+cuanto le falta a mi comida para llegar,rastreo_folio
+por que mi pedido salio en caja termica,pregunta_empaque
+por que no fue en bolsa,pregunta_empaque
+que es el hermetico,informacion
+cuanto aguanta el kit dual,informacion
+tienen hamburguesas,buscar_producto
+algo vegetariano que pique,buscar_producto
+cuanto cuesta el sushi,buscar_producto
+como le hago para pedir,informacion
+donde escribo mi direccion,informacion
+llegan a la colonia chapultepec,informacion
+donde queda la cocina,informacion
+que empaque usarian para un ramen a 6 km,recomendar_empaque
+quiero que mi pedido vaya en caja termica,recomendar_empaque
+quien gano el mundial,fuera_dominio
+dime un chiste,fuera_dominio
+cual es tu color favorito,fuera_dominio
+como funciona el recomendador,informacion
+quien decide el empaque,informacion
+como deciden el empaque de mi comida,informacion
+que reglas usan para el empaque,informacion
+por que no puede ir en bolsa kraft si va lejos,informacion
+que pasa si mezclo frio y caliente,informacion
+cuanto peso aguanta cada empaque,informacion
+que es la ventana de entrega,informacion
+cuanto tarda en llegar la comida,informacion
+a que velocidad reparten,informacion
+como calculan la hora de llegada,informacion
+como llega la comida caliente,informacion
+como cuidan las bebidas en el camino,informacion
+mis alitas llegan crujientes?,informacion
+cuanto tiempo dura la comida en el empaque,informacion
+donde esta la cocina,informacion
+hasta donde reparten,informacion
+reparten en mi colonia,informacion
+que es el folio,informacion
+que estados tiene un pedido,informacion
+cuanto cuesta el empaque,informacion
+el modelo puede equivocarse,informacion
+que pasa si las reglas corrigen al modelo,informacion
+como se calcula el tiempo de traslado,informacion
+el ramen se derrama?,informacion
+quien es el mejor jugador de futbol,fuera_dominio
+como se dice gato en ingles,fuera_dominio
+cuéntame una historia,fuera_dominio
+qué temperatura hace en cancún,fuera_dominio
+dame consejos para dormir,fuera_dominio
+cuál es la raíz cuadrada de 81,fuera_dominio
+quiero aprender a programar,fuera_dominio
+qué película está en el cine,fuera_dominio
+dónde compro boletos de avión,fuera_dominio
+me ayudas con mi novia,fuera_dominio
+cuál es el mejor celular,fuera_dominio
+cómo bajo de peso,fuera_dominio
+qué es un agujero negro,fuera_dominio
+habla como pirata,fuera_dominio
+quién descubrió américa,fuera_dominio
+qwerty,fuera_dominio
+lalala,fuera_dominio
+tienes sentimientos,fuera_dominio
