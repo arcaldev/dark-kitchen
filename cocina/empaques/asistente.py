@@ -173,6 +173,22 @@ def _fecha(iso):
     return f"{f.day} {meses[f.month - 1]} a las {f:%H:%M}"
 
 
+def _confianza_visible(recomendacion):
+    """Confianza del empaque recomendado repartida entre los empaques que el
+    pedido puede usar (la misma que muestra la app)."""
+    clave = recomendacion.get("empaque_recomendado") or recomendacion.get("empaque")
+    fuera = {d.get("empaque") for d in recomendacion.get("descartados") or []}
+    visibles = [
+        item for item in recomendacion.get("ranking") or []
+        if item.get("empaque") not in fuera or item.get("empaque") == clave
+    ]
+    total = sum(item.get("confianza") or 0 for item in visibles)
+    propia = next((item.get("confianza") or 0 for item in visibles if item.get("empaque") == clave), None)
+    if not total or propia is None:
+        return recomendacion.get("confianza") or 0
+    return propia / total
+
+
 def _resumen_pedido(pedido):
     """Versión compacta del Pedido para la tarjeta del chat."""
     recomendacion = pedido.get("recomendacion") or {}
@@ -405,24 +421,15 @@ class Asistente:
 
         empaque = nombre_empaque(recomendacion["empaque"])
         recomendado = nombre_empaque(recomendacion.get("empaque_recomendado") or recomendacion["empaque"])
-        preferido = nombre_empaque(recomendacion.get("preferido_por_modelo"))
-        if recomendacion.get("corregido_por_reglas"):
-            razon = (recomendacion.get("descartados") or [{}])[0].get("razon", "una regla del negocio")
-            explicacion = (
-                f"Tu folio {folio} va en {recomendado}. El modelo apostaba por {preferido}, "
-                f"pero una regla de la cocina no lo permite ({razon}), así que se "
-                f"cambió a {recomendado}."
-            )
-        else:
-            explicacion = (
-                f"Tu folio {folio} va en {recomendado}. El modelo lo escogió con "
-                f"{recomendacion.get('confianza') or 0:.0%} de seguridad y pasó todas "
-                "las reglas de la cocina sin cambios."
-            )
+        # Al comprador solo se le cuenta la elección del modelo con su confianza;
+        # el filtro interno de empaques no se menciona.
+        explicacion = (
+            f"Tu folio {folio} va en {recomendado}. El modelo lo escogió con "
+            f"{_confianza_visible(recomendacion):.0%} de seguridad, viendo tu "
+            "platillo y la distancia hasta tu casa."
+        )
         if empaque != recomendado:
-            explicacion += (
-                f" Al final la cocina lo mandó en {empaque}, que también cumple las reglas."
-            )
+            explicacion += f" Al final la cocina lo mandó en {empaque}."
         plan = recomendacion.get("plan") or {}
         if plan.get("indicacion"):
             costo = plan.get("costo_empaque_mxn", 0)
@@ -447,16 +454,15 @@ class Asistente:
                 tipos=filtros["tipos"], caracteristicas=filtros["caracteristicas"], limite=3
             )
         respuesta = (
-            "Eso lo resuelve el recomendador de la cocina: un modelo propone el "
-            "empaque y las reglas lo revisan, tomando en cuenta tu platillo y la "
-            "distancia. Pide lo que se te antoje y, cuando salga, pregúntame con tu "
-            "folio cómo viaja."
+            "Eso lo resuelve el recomendador de la cocina: un modelo elige el "
+            "empaque viendo tu platillo y la distancia. Pide lo que se te antoje y, "
+            "cuando salga, pregúntame con tu folio cómo viaja."
         )
         fuentes = []
-        regla = self._mejor_fragmento(texto, documentos=("reglas_de_empaque",), minimo=0.45)
-        if regla:
-            respuesta += f" Una regla que aplica aquí: «{regla.texto}»"
-            fuentes.append(_fuente(regla))
+        dato = self._mejor_fragmento(texto, documentos=("reglas_de_empaque",), minimo=0.45)
+        if dato:
+            respuesta += f" Te sirve saber: «{dato.texto}»"
+            fuentes.append(_fuente(dato))
         acciones = [
             {"tipo": "pedir_platillo", "etiqueta": f"Pedir {p['nombre']}", "platillo_id": p["id"]}
             for p in platillos

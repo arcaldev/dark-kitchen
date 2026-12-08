@@ -616,8 +616,10 @@ class AsistenteApiTests(TestCase):
             recomendador.assert_not_called()
         self.assertEqual(datos["intencion"], "pregunta_empaque")
         self.assertIn("kit dual", datos["respuesta"])
-        self.assertIn("bolsa kraft", datos["respuesta"])  # lo que prefería el modelo
-        self.assertIn("regla", datos["respuesta"])
+        # Al comprador no se le menciona el filtro interno: solo el modelo.
+        self.assertNotIn("bolsa kraft", datos["respuesta"])
+        self.assertNotIn("regla", datos["respuesta"].lower())
+        self.assertIn("modelo", datos["respuesta"])
         self.assertEqual(datos["pedido"]["empaque"], "kit_dual")
         self.assertTrue(datos["pedido"]["corregido_por_reglas"])
         self.assertEqual(datos["acciones"], [{"tipo": "ver_folio", "etiqueta": "Ver mi pedido", "folio": folio}])

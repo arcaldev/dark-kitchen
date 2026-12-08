@@ -151,9 +151,6 @@
       background: var(--accento);
       border-radius: 999px;
     }
-    .barra.descartada .lleno { background: #b0b8c0; }
-    .barra.descartada span:first-child { text-decoration: line-through; color: var(--muted); }
-    .descartados { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.88rem; }
     #resultado pre {
       margin: 0.85rem 0 0;
       padding: 0.75rem;
@@ -183,7 +180,7 @@
     <p class="intro">
       El formulario manda el pedido por <code>POST</code> a
       <code>/empaques/api/recomendar/</code>. Abajo se ve el proceso: el modelo
-      sugiere probabilidades, las reglas descartan lo imposible y la estrategia
+      calcula una probabilidad por empaque, elige el más adecuado y la estrategia
       del empaque arma el plan con la ventana de entrega. Cada consulta se registra
       como <strong>simulación</strong>; los pedidos de clientes se envían desde la
       app del administrador.
@@ -250,8 +247,8 @@
       <div class="acciones">
         <button type="submit" class="primario" id="btn-enviar">Recomendar empaque</button>
         <button type="button" class="secundario" id="btn-pizza">Ejemplo: pizza (pedido.json)</button>
-        <button type="button" class="secundario" id="btn-crujiente">Ejemplo: ramen + gyozas (regla crujiente)</button>
-        <button type="button" class="secundario" id="btn-mixto">Ejemplo: hamburguesas + malteadas (regla frío/caliente)</button>
+        <button type="button" class="secundario" id="btn-crujiente">Ejemplo: ramen + gyozas</button>
+        <button type="button" class="secundario" id="btn-mixto">Ejemplo: hamburguesas + malteadas</button>
       </div>
     </form>
 
@@ -281,13 +278,28 @@
       return datos;
     }
 
-    function barras(ranking, descartados) {
+    // Empaques con los que el pedido puede salir, con la confianza repartida
+    // entre ellos (suman 100 %).
+    function rankingVisible(ranking, descartados, elegido) {
       const fuera = new Set((descartados || []).map((d) => d.empaque));
-      return '<div class="barras">' + ranking.map((item) => {
+      const visibles = (ranking || []).filter((item) => !fuera.has(item.empaque) || item.empaque === elegido);
+      const total = visibles.reduce((suma, item) => suma + item.confianza, 0) || 1;
+      return visibles.map((item) => ({ empaque: item.empaque, confianza: item.confianza / total }));
+    }
+
+    function confianzaVisible(cuerpo, empaque) {
+      const elegido = cuerpo.empaque_recomendado || cuerpo.empaque;
+      const item = rankingVisible(cuerpo.ranking, cuerpo.descartados, elegido).find((x) => x.empaque === empaque);
+      return item ? item.confianza : cuerpo.confianza;
+    }
+
+    // Solo se dibujan los empaques con los que el pedido puede salir.
+    function barras(ranking, descartados, elegido) {
+      const visibles = rankingVisible(ranking, descartados, elegido);
+      return '<div class="barras">' + visibles.map((item) => {
         const pct = Math.round(item.confianza * 100);
-        const clase = fuera.has(item.empaque) ? "barra descartada" : "barra";
         return (
-          '<div class="' + clase + '">' +
+          '<div class="barra">' +
             "<span>" + item.empaque + "</span>" +
             '<div class="pista"><div class="lleno" style="width:' + pct + '%"></div></div>' +
             "<span>" + pct + "%</span>" +
@@ -296,20 +308,26 @@
       }).join("") + "</div>";
     }
 
+    // Pasos visibles: sin el filtro interno de empaques; el ranking y la
+    // sugerencia hablan del empaque recomendado.
     function htmlProceso(cuerpo) {
-      return '<ol class="proceso">' + (cuerpo.proceso || []).map((paso) => {
+      const elegido = cuerpo.empaque_recomendado || cuerpo.empaque;
+      const pct = Math.round(confianzaVisible(cuerpo, elegido) * 100) + "%";
+      const pasos = (cuerpo.proceso || []).filter((paso) => !/regla/i.test(paso.titulo));
+      return '<ol class="proceso">' + pasos.map((paso, i) => {
+        let detalle = paso.detalle;
         let extra = "";
-        if (paso.ranking) extra += barras(paso.ranking, cuerpo.descartados);
-        if (paso.descartados && paso.descartados.length) {
-          extra += '<ul class="descartados">' + paso.descartados.map((d) =>
-            "<li><strong>" + d.empaque + "</strong> (" + Math.round(d.confianza * 100) +
-            "%): " + d.razon + "</li>"
-          ).join("") + "</ul>";
+        if (paso.ranking) {
+          detalle = "Prefiere " + elegido + " (" + pct + "). Los demás quedan como alternativas.";
+          extra += barras(paso.ranking, cuerpo.descartados, elegido);
+        }
+        if (paso.titulo === "Empaque sugerido") {
+          detalle = "El modelo elige " + elegido + " con " + pct + " de confianza.";
         }
         return (
-          "<li><span class=\"num\">" + paso.paso + "</span>" +
+          "<li><span class=\"num\">" + (i + 1) + "</span>" +
           "<h3>" + paso.titulo + "</h3>" +
-          "<p>" + paso.detalle + "</p>" + extra + "</li>"
+          "<p>" + detalle + "</p>" + extra + "</li>"
         );
       }).join("") + "</ol>";
     }
@@ -324,11 +342,6 @@
         return;
       }
 
-      const aviso = cuerpo.corregido_por_reglas
-        ? '<div class="aviso">El modelo prefería <strong>' +
-          cuerpo.preferido_por_modelo +
-          "</strong>, pero las reglas lo descartaron. El modelo sugiere, las reglas deciden.</div>"
-        : "";
       const plan = cuerpo.plan;
       const ventana =
         '<div class="ventana">Ventana de entrega: <strong class="horas">' +
@@ -343,16 +356,12 @@
         cuerpo.estado + "</strong></p>" +
         "<p>Modelo usado: <strong>" + cuerpo.modelo_nombre + "</strong></p>" +
         '<p>Empaque final: <span class="medio">' + cuerpo.empaque + "</span> (" +
-        Math.round(cuerpo.confianza * 100) + "% de confianza)</p>" +
-        "<p>" + cuerpo.motivo + "</p>" +
+        Math.round(confianzaVisible(cuerpo, cuerpo.empaque) * 100) + "% de confianza)</p>" +
         ventana +
         "<p>Plan: " + plan.indicacion + " · costo $" + plan.costo_empaque_mxn +
         " · calidad garantizada " + plan.tiempo_max_calidad_min + " min</p>" +
-        aviso +
         "<h2>Proceso</h2>" +
-        htmlProceso(cuerpo) +
-        "<details><summary>JSON completo</summary><pre>" +
-        JSON.stringify(cuerpo, null, 2) + "</pre></details>";
+        htmlProceso(cuerpo);
     }
 
     form.addEventListener("submit", async (evento) => {

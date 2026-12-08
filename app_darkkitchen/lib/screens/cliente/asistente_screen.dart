@@ -419,7 +419,6 @@ class _TarjetaPedido extends StatelessWidget {
           if (pedido.llegaEntre != null) fila('Llega', pedido.llegaEntre!),
           if (pedido.minutos != null) fila('Traslado', '${pedido.minutos} min'),
           if (pedido.distanciaKm != null) fila('Distancia', '${pedido.distanciaKm!.toStringAsFixed(1)} km'),
-          if (pedido.corregidoPorReglas) fila('Reglas', 'Corrigieron la sugerencia del modelo'),
         ],
       ),
     );

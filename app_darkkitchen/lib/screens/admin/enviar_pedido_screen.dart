@@ -12,7 +12,7 @@ import '../../widgets/ui.dart';
 import '../../widgets/vista_recomendacion.dart';
 
 /// Pedido pendiente: al abrir ya muestra la recomendación completa (empaque,
-/// ranking, descartados y proceso) con los datos que mandó el cliente, sin
+/// ranking y proceso) con los datos que mandó el cliente, sin
 /// enviarlo. Con eso a la vista el administrador elige el empaque (el
 /// recomendado u otro que permitan las reglas) y envía el paquete. Al enviar
 /// solo regresa con un aviso: la explicación ya se vio antes de decidir.
@@ -131,12 +131,11 @@ class _EnviarPedidoScreenState extends State<EnviarPedidoScreen> {
                             const Divider(),
                             const SizedBox(height: 20),
                             const TituloSeccion('Empaque para enviar'),
-                            for (final o in r.opciones)
+                            for (final o in r.opciones.where((o) => o.posible))
                               _OpcionEmpaque(
                                 opcion: o,
+                                confianza: _confianzaEntrePosibles(r, o),
                                 elegida: o.empaque == elegido,
-                                // El motivo de los descartados ya se explicó arriba.
-                                explicada: r.descartados.any((d) => d.empaque == o.empaque),
                                 alElegir: () => setState(() => _elegido = o.empaque),
                               ),
                             if (opcion?.plan != null) ...[
@@ -173,25 +172,31 @@ class _EnviarPedidoScreenState extends State<EnviarPedidoScreen> {
   }
 }
 
-/// Un empaque para elegir: nombre, confianza del modelo y, si las reglas no
-/// lo permiten, el motivo (y no se puede tocar).
+/// Confianza de [o] repartida entre los empaques posibles (suman 100 %).
+double _confianzaEntrePosibles(Recomendacion r, OpcionEnvio o) {
+  final total = r.opciones.where((x) => x.posible).fold<double>(0, (suma, x) => suma + x.confianza);
+  return total > 0 ? o.confianza / total : 0;
+}
+
+/// Un empaque para elegir: nombre y confianza del modelo. Solo se listan los
+/// empaques con los que el pedido puede salir.
 class _OpcionEmpaque extends StatelessWidget {
   final OpcionEnvio opcion;
+  final double confianza;
   final bool elegida;
-  final bool explicada;
   final VoidCallback alElegir;
 
   const _OpcionEmpaque({
     required this.opcion,
+    required this.confianza,
     required this.elegida,
-    required this.explicada,
     required this.alElegir,
   });
 
   @override
   Widget build(BuildContext context) {
     final o = opcion;
-    final porcentaje = '${(o.confianza * 100).round()} %';
+    final porcentaje = '${(confianza * 100).round()} %';
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Material(
@@ -232,11 +237,7 @@ class _OpcionEmpaque extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        o.posible
-                            ? 'Confianza del modelo: $porcentaje'
-                            : explicada
-                                ? 'Descartado por las reglas'
-                                : o.razon ?? 'Descartado por las reglas',
+                        'Confianza del modelo: $porcentaje',
                         style: const TextStyle(color: Paleta.gris, fontSize: 13),
                       ),
                     ],
